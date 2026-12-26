@@ -1,6 +1,10 @@
 # What was tested, and what wasn't
 
-As of 26 December 2026. **Nothing here ran on a real AYN Thor**, and nobody tried *The Black Gate* or *Serpent Isle*: their files can't be included. All tests used Exult's free demo game. It has the same windows and rules, but few items, plain pictures and little conversation.
+As of 26 December 2026.
+
+**On a real AYN Thor**, the owner of one installed both apps that day. The display test app "seems to be working perfectly", and Exult DS "seems to be working great". Which game, screens and buttons were tried was not written down, so the list at the end is still open.
+
+Everything else below was tested without a Thor, and with Exult's free demo game, because the files of *The Black Gate* and *Serpent Isle* can't be included. The demo has the same windows and rules, but few items, plain pictures and little conversation.
 
 ## Where
 
@@ -37,7 +41,7 @@ As of 26 December 2026. **Nothing here ran on a real AYN Thor**, and nobody trie
 
 The unmodified Exult also was built as an APK, to be sure that the build itself works. The APK for the Thor (arm64) comes from the same source as the one in the emulator, but it can't run there: it was only checked for its libraries and signature.
 
-## Not tested at all
+## Not tested by the developer
 
 - *The Black Gate* and *Serpent Isle*: portraits, a full party, long answers, spellbooks, maps, intro films, music and speech.
 - Mods, and importing or exporting savegames in the launcher. Their code was not changed.

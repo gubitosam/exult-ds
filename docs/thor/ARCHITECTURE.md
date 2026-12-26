@@ -87,7 +87,7 @@ The other tools are a C++ compiler, autotools, Gradle 8.7 or newer and a JDK. No
 
 ## Risks
 
-⚠️ Nothing has been checked on a real AYN Thor. The device facts come from other developers’ notes ([heimdall issue 3](https://github.com/hazm8/heimdall/issues/3), [ss-delta Android notes](https://github.com/vita-recomps/ss-delta/blob/main/docs/09-android.md)): Android 13, a 1920 × 1080 upper screen and a 1240 × 1080 lower touch screen.
+⚠️ On a real AYN Thor, there was only a first try, which went well. The device facts come from other developers’ notes ([heimdall issue 3](https://github.com/hazm8/heimdall/issues/3), [ss-delta Android notes](https://github.com/vita-recomps/ss-delta/blob/main/docs/09-android.md)): Android 13, a 1920 × 1080 upper screen and a 1240 × 1080 lower touch screen.
 
 | Risk | Answer |
 | --- | --- |
@@ -105,4 +105,4 @@ The other tools are a C++ compiler, autotools, Gradle 8.7 or newer and a JDK. No
 3. Add the Android second display, with a small test app for display detection, drawing and touch. **Done, in an emulator.**
 4. Build upstream’s unmodified Android app as a reference, then the Exult DS debug APK. **Done.**
 5. Test saving, loading, swapping, pausing and reconnecting. **Done on a PC or in an emulator, with the demo game.** See [TESTING.md](TESTING.md). Speed still has to be measured on a Thor.
-6. Write the build guide, change list and test record, then test on a real Thor. **The test on a Thor is still to do.**
+6. Write the build guide, change list and test record, then test on a real Thor. **First tries on a Thor went well; the detailed list in TESTING.md is still open.**
