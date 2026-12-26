@@ -1,8 +1,8 @@
-# Exult-Thor architecture report
+# Exult DS architecture report
 
 December 26, 2026
 
-Exult-Thor is built on current upstream Exult, with the Exult-3DS touch panel ported onto a second Android display. It stays one app with one game engine and one save folder.
+Exult DS is built on current upstream Exult, with the Exult-3DS touch panel ported onto a second Android display. It stays one app with one game engine and one save folder.
 
 ## Recommended base
 
@@ -103,6 +103,6 @@ The other tools are a C++ compiler, autotools, Gradle 8.7 or newer and a JDK. No
 1. Study both codebases and build upstream unmodified on the desktop. **Done.**
 2. Port the panel, windows, keyboard and gamepad behind a screen interface, tested with a simulated second window. **Done.**
 3. Add the Android second display, with a small test app for display detection, drawing and touch. **Done, in an emulator.**
-4. Build upstream’s unmodified Android app as a reference, then the Exult-Thor debug APK. **Done.**
+4. Build upstream’s unmodified Android app as a reference, then the Exult DS debug APK. **Done.**
 5. Test saving, loading, swapping, pausing and reconnecting. **Done on a PC or in an emulator, with the demo game.** See [TESTING.md](TESTING.md). Speed still has to be measured on a Thor.
 6. Write the build guide, change list and test record, then test on a real Thor. **The test on a Thor is still to do.**

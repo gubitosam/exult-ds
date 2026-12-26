@@ -1,4 +1,4 @@
-# Building Exult-Thor
+# Building Exult DS
 
 These steps were run on Ubuntu 24.04 (x86-64). The first build takes 5 to 10 minutes on four cores, as it also builds SDL, FluidSynth, mt32emu, Ogg and Vorbis for Android.
 
@@ -25,9 +25,9 @@ Build outside of the source tree:
 export ANDROID_HOME=$HOME/android-sdk
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
 
-cd exult-thor && autoreconf -v -i && cd ..
+cd exult-ds && autoreconf -v -i && cd ..
 mkdir build-thor && cd build-thor
-../exult-thor/configure --enable-data --enable-android-apk=debug \
+../exult-ds/configure --enable-data --enable-android-apk=debug \
     --with-android-arch=arm64-v8a \
     --disable-exult --disable-tools --disable-timidity-midi --disable-alsa \
     --disable-fluidsynth --disable-mt32emu --disable-all-hq-scalers \
@@ -55,7 +55,7 @@ It lists the displays, opens a window on each of two, and shows where touches an
 
 ```
 mkdir build-pc && cd build-pc
-../exult-thor/configure && make
+../exult-ds/configure && make
 ```
 
 Set `config/video/dualscreen/enabled` to `yes` in `exult.cfg`, or use **Menu > Game Display > Second screen**. The panel is then a second window of 1240 x 1080 pixels, and the mouse is the finger. Closing that window has the same effect as losing the second display.

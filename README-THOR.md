@@ -1,6 +1,6 @@
-# Exult-Thor: Exult on two screens
+# Exult DS: Exult on two screens
 
-Exult-Thor is [Exult](https://exult.info) for Android devices with two screens, made for the AYN Thor. The game is on one screen. The other one has a touch panel: the party, health, gold, bags, conversation answers, shortcuts and a keyboard. The panel comes from [Exult for Nintendo 3DS](https://github.com/Rrhapsod/Exult-3DS).
+Exult DS is [Exult](https://exult.info) for Android devices with two screens, made for the AYN Thor. The game is on one screen. The other one has a touch panel: the party, health, gold, bags, conversation answers, shortcuts and a keyboard. The panel comes from [Exult for Nintendo 3DS](https://github.com/Rrhapsod/Exult-3DS).
 
 Everything else is Exult as it was: the launcher, savegames, mods, music and settings. Without a second screen, the app looks and works like the original one.
 
@@ -10,10 +10,10 @@ Everything else is Exult as it was: the launcher, savegames, mods, music and set
 
 1. Get your *Ultima VII: The Black Gate* or *Serpent Isle* files onto the device. [android/README.md](android/README.md) lists the archives that the launcher can read.
 2. Copy the APK to the device and open it. Android asks you to allow installing from that app.
-3. Start **Exult** on the upper screen. In the **Games** tab, install your game from its archive. The **Audio Data** and **Mods & Patches** tabs are optional.
+3. Start **Exult DS** on the upper screen. In the **Games** tab, install your game from its archive. The **Audio Data** and **Mods & Patches** tabs are optional.
 4. Press **Launch Exult** in the first tab. The panel appears on the lower screen.
 
-The app has the same id as the official one (`info.exult`), but another signature. Android refuses to install one over the other. Export your savegames in the launcher's **Savegames** tab before you uninstall the official app.
+The app is separate from the official Exult (its id is `info.exult.ds`), so you can have both. They don't share games, settings or savegames: install your game again in Exult DS. To take savegames along, export them in the official app's **Savegames** tab and import them in the same tab here.
 
 ## The panel
 

@@ -33,6 +33,7 @@ Based on Exult commit `7b2f844bf` (1.13.1git, 12 December 2026). New code is in 
 | `usecode/conversation.{h,cc}`, `ucmachine.h` | the panel can read and show the answers | no effect |
 | `effects.cc`, `drag.cc`, `gamerend.cc` | texts and dragged items on the panel | no effect |
 | `data/exultmsg.txt` | texts 0xB40 to 0xB53 | not used |
+| `android/app/build.gradle.in`, `strings.xml`, `shortcuts.xml` | id `info.exult.ds` and name Exult DS, to be installed next to the official app | the same |
 | `android/.../ExultActivity.java` | owns `SecondScreen` and passes the activity's start and stop on | no effect |
 | `android/lib/src/TouchUI_Android.cc` | no buttons on top of the game while there is a panel | no effect |
 | `Makefile.am`, `Makefile.common`, `Makefile.mingw`, Visual Studio and Xcode projects | the new files | - |

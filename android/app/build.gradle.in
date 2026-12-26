@@ -12,7 +12,8 @@ android {
     ndkVersion "@ANDROID_NDK_VERSION@"
 
     defaultConfig {
-        applicationId "info.exult"
+        // Not the id of the official app, so that both can be installed.
+        applicationId "info.exult.ds"
         namespace 'info.exult'
         minSdkVersion 28 // could lower to 18 if we locally implement glob()
         targetSdkVersion @ANDROID_SDK_VERSION@

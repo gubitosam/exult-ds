@@ -61,7 +61,7 @@ First install the test app from [`android/display-test`](../../android/display-t
 2. Touch the corners of the lower screen. The marks should appear under your finger.
 3. Press gamepad buttons after touching the lower screen. They should still be listed.
 
-Then Exult-Thor, with your own files:
+Then Exult DS, with your own files:
 
 1. Install a game in the launcher and start it. Is the panel complete and sharp on the lower screen?
 2. Play for ten minutes: walk, open bags, talk to someone, fight, read a book, cast a spell.
