@@ -2,6 +2,10 @@
 
 Exult DS plays *Ultima VII: The Black Gate* and *Serpent Isle* on both screens of the AYN Thor. The game is on the upper screen. The lower one is a touch panel with your party, health, gold, bags, conversation answers, shortcuts and a keyboard.
 
+<p align="center"><img src="docs/thor/images/black-gate-panel.png" width="480" alt="The Black Gate on an AYN Thor: the game on the upper screen, and the touch panel with a portrait, health, gold and ten buttons on the lower one"></p>
+
+*The Black Gate* on an AYN Thor. Both screens, as they are on the device.
+
 **[Download the APK](https://github.com/gubitosam/exult-ds/releases/latest)** · [Full guide](README-THOR.md) · [Building](docs/thor/BUILDING.md) · [Changes to Exult](docs/thor/CHANGES.md) · [What was tested](docs/thor/TESTING.md)
 
 ## What it does
