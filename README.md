@@ -1,3 +1,38 @@
+# Exult DS
+
+Exult DS plays *Ultima VII: The Black Gate* and *Serpent Isle* on both screens of the AYN Thor. The game is on the upper screen. The lower one is a touch panel with your party, health, gold, bags, conversation answers, shortcuts and a keyboard.
+
+**[Download the APK](https://github.com/gubitosam/exult-ds/releases/latest)** · [Full guide](README-THOR.md) · [Building](docs/thor/BUILDING.md) · [Changes to Exult](docs/thor/CHANGES.md) · [What was tested](docs/thor/TESTING.md)
+
+## What it does
+
+- **Touch panel:** portraits, statistics, bags, spells, map, notes, keys, food, combat and targets are one touch away. Bags and inventories open on the lower screen, where you can drag things between them.
+- **Conversations:** the answers are on the panel, large enough for a finger.
+- **Gamepad:** walk, run, fight and move a mouse pointer over both screens.
+- **Swap:** press Select, and the game and the panel change places.
+- **The rest is Exult:** the same launcher, savegames, mods and music. Without a second screen, it works like the original app.
+
+## Install
+
+**You need your own copy of the game.** No game files are included.
+
+1. Download the APK to your Thor and open it. Android asks you to allow installing from that app.
+2. Start **Exult DS** on the upper screen.
+3. In the **Games** tab, install your game from its archive. You can install both games.
+4. Press **Launch Exult** in the first tab.
+
+Exult DS is separate from the official Exult app, so you can have both. The [full guide](README-THOR.md) explains the panel, the gamepad buttons, the settings, and how to bring your savegames along.
+
+It is for ARM devices (arm64-v8a) with Android 9 or newer. It was made for the AYN Thor, and has not been tried on other devices with two screens.
+
+## Credits
+
+Exult DS is a fork of [Exult](https://github.com/exult/exult), made by the Exult team. The panel comes from [Exult for Nintendo 3DS](https://github.com/Rrhapsod/Exult-3DS). All of it is free software under the [GNU GPL](COPYING), version 2 or later. Please don't report problems with Exult DS to the Exult team; they have no part in it.
+
+The rest of this page is from the original project. Its badges show the state of the original, not of this fork.
+
+----
+
 # Badges
 
 
