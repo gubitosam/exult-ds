@@ -41,7 +41,11 @@
 #define DELAY_TOTAL_MS  10
 #define DELAY_SINGLE_MS 1
 
+// Take care of the second screen, if there is one (dualscreen.cc).
+extern void Dual_screen_tick();
+
 inline void Delay() {
+	Dual_screen_tick();
 	const Uint32 expiration = DELAY_TOTAL_MS + SDL_GetTicks();
 	for (;;) {
 		SDL_PumpEvents();

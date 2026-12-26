@@ -213,6 +213,13 @@ public:
 
 		std::string name;
 
+		// Which drawing this is, and a hash of its pixels, so that the second
+		// screen can tell whether a repainted layer really looks different.
+		uint32 changes     = 1;
+		uint32 hash_change = 0;
+		uint32 hash        = 0;
+		uint32 get_hash();
+
 	public:
 		~Layer();
 		Layer(SDL_Surface* surface, int w, int h, unsigned char transp, int fscale, int zorder, std::string&& name);
@@ -243,6 +250,7 @@ public:
 
 		void set_dirty() {
 			dirty = true;
+			++changes;
 		}
 
 		void set_visible(bool v) {
@@ -723,6 +731,41 @@ public:
 	void layer_set_dirty(int handle);
 	void layer_set_visible(int handle, bool visible);
 	bool layer_is_visible(int handle);
+
+	/*
+	 *  The second screen shows an area of display coordinates which is outside
+	 *  of the game's own window: everything that is placed there is only drawn
+	 *  on that screen.
+	 */
+	struct Second_view {
+		float left;     // Upper left corner, in display coords.
+		float top;
+		float scale;    // Display units per pixel of the second screen.
+		int   width;    // Size, in pixels of the second screen.
+		int   height;
+	};
+
+	// Find the layers that reach into the view. Returns the part of it that has
+	// changed since the last call (empty if nothing did).
+	SDL_Rect second_view_changes(const Second_view& view);
+	// Draw part of the layers found by second_view_changes() onto a 32-bit
+	// surface, with the given 256 pixel values.
+	void second_view_draw(SDL_Surface* to, const SDL_Rect& area, const uint32* pixels) const;
+
+private:
+	struct Second_view_layer {
+		int           handle;
+		uint32        hash;
+		SDL_Rect      at;    // In pixels of the second screen.
+
+		bool operator==(const Second_view_layer& o) const {
+			return handle == o.handle && hash == o.hash && at.x == o.at.x && at.y == o.at.y && at.w == o.at.w && at.h == o.at.h;
+		}
+	};
+
+	std::vector<Second_view_layer> second_view_layers;    // In the order they are drawn.
+
+public:
 	// Set a layer's composite order (higher is on top).
 	void layer_set_z(int handle, int z);
 	// Give a layer an explicit destination rectangle (in display coords),

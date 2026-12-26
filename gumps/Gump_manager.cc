@@ -42,6 +42,7 @@
 #include "Stats_gump.h"
 #include "Yesno_gump.h"
 #include "actors.h"
+#include "dualscreen.h"
 #include "exult.h"
 #include "game.h"
 #include "gamewin.h"
@@ -129,7 +130,15 @@ void Gump_manager::render_gump_to_layer(Gump* g, int z) {
 	if (!g) {
 		return;
 	}
-	const bool is_hud = dynamic_cast<ShortcutBar_gump*>(g) != nullptr || dynamic_cast<Face_stats*>(g) != nullptr;
+	const bool is_bar = dynamic_cast<ShortcutBar_gump*>(g) != nullptr;
+	const bool is_hud = is_bar || dynamic_cast<Face_stats*>(g) != nullptr;
+	if (is_bar && Dual_screen::get_connected() != nullptr) {
+		// The panel on the second screen does its job.
+		if (g->render_layer >= 0) {
+			gwin->layer_set_visible(g->render_layer, false);
+		}
+		return;
+	}
 	const int  parts  = is_hud ? g->hud_part_count() : 1;
 	for (int part = 0; part < parts; ++part) {
 		render_gump_part_to_layer(g, z, part, is_hud);
@@ -201,7 +210,12 @@ void Gump_manager::render_gump_part_to_layer(Gump* g, int z, int part, bool is_h
 	gwin->pop_render_target(prev);
 
 	Image_window* iwin = gwin->get_win();
-	const float   f    = iwin->get_ui_scale_factor(ui_kind_for(g, is_hud));
+	// On the second screen everything has the same size.
+	const Dual_screen* desk = Dual_screen::get_desk();
+	if (desk != nullptr && !desk->is_on_desk(g)) {
+		desk = nullptr;
+	}
+	const float   f = desk != nullptr ? desk->get_layout().unit : iwin->get_ui_scale_factor(ui_kind_for(g, is_hud));
 	int           csx;
 	int           csy;
 	iwin->game_to_screen(b.x + b.w / 2, b.y + b.h / 2, false, csx, csy);
@@ -252,7 +266,7 @@ void Gump_manager::render_gump_part_to_layer(Gump* g, int z, int part, bool is_h
 			dy = (yanc_forced >= 0) ? (disph - dh) : (disph - static_cast<float>(gey - b.y) * f);
 		}
 	}
-	if (g->is_modal() && !g->is_draggable()) {
+	if (g->is_modal() && !g->is_draggable() && desk == nullptr) {
 		const float dispw = static_cast<float>(iwin->get_display_width());
 		const float disph = static_cast<float>(iwin->get_display_height());
 		if (dw <= dispw) {
@@ -376,6 +390,9 @@ Gump* Gump_manager::find_gump(
 		if (!gump) {
 			continue;
 		}
+		if (gump->is_persistent() && Dual_screen::get_connected() != nullptr && dynamic_cast<ShortcutBar_gump*>(gump) != nullptr) {
+			continue;    // It is hidden.
+		}
 		// Each gump has its own (scaled) layer, so map the point through this
 		// gump's layer to get the coordinate its shape was painted at.
 		int lx;
@@ -457,6 +474,9 @@ Gump* Gump_manager::find_gump(
 void Gump_manager::add_gump(Gump* gump) {
 	auto* g = new Gump_list(gump);
 
+	if (Dual_screen* screen = Dual_screen::get()) {
+		screen->place_gump(gump);
+	}
 	set_kbd_focus(gump);
 	if (!open_gumps) {
 		open_gumps = g;    // First one.

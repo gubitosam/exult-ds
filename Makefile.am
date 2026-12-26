@@ -52,6 +52,17 @@ EXULTSOURCES =	\
 	dir.h		\
 	drag.cc		\
 	drag.h		\
+	dualscreen.cc	\
+	dualscreen.h	\
+	dualscreen_kbd.cc	\
+	dualscreen_kbd.h	\
+	dualscreen_pad.cc	\
+	dualscreen_pad.h	\
+	dualscreen_panel.cc	\
+	dualscreen_panel.h	\
+	dualscreen_sdl.cc	\
+	dualscreen_sdl.h	\
+	dualscreen_display.h	\
 	effects.cc	\
 	effects.h	\
 	headers/exceptions.h	\

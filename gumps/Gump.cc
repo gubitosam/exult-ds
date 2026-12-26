@@ -34,6 +34,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "game.h"
 #include "gamewin.h"
 #include "gumpinf.h"
+#include "dualscreen.h"
 #include "misc_buttons.h"
 #include "objiter.h"
 #include "utils.h"
@@ -581,6 +582,9 @@ TileRect Gump::get_rect() const {
 }
 
 bool Gump::isOffscreen(bool partially) const {
+	if (const Dual_screen* screen = Dual_screen::get_desk(); screen != nullptr && screen->is_on_desk(this)) {
+		return false;
+	}
 	auto rect = get_rect();
 
 	auto iwin = gwin->get_win();
