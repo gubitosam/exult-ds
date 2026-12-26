@@ -7,6 +7,3 @@ noinst_LTLIBRARIES = libandroid.la
 libandroid_la_SOURCES = \
 	DualDisplay_Android.cc \
 	TouchUI_Android.cc
-
-# For ANativeWindow
-libandroid_la_LIBADD = -landroid

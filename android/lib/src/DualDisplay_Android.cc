@@ -95,6 +95,13 @@ extern "C" JNIEXPORT void JNICALL Java_info_exult_SecondScreen_nativeSurfaceDest
 	release_window(shared);
 }
 
+extern "C" JNIEXPORT void JNICALL Java_info_exult_SecondScreen_nativeGameSurfaceChanged(JNIEnv* env, jclass self) {
+	ignore_unused_variable_warning(env, self);
+	Shared&                           shared = get_shared();
+	const std::lock_guard<std::mutex> lock(shared.mutex);
+	++shared.status.window;
+}
+
 extern "C" JNIEXPORT void JNICALL Java_info_exult_SecondScreen_nativeDisconnected(JNIEnv* env, jclass self) {
 	ignore_unused_variable_warning(env, self);
 	Shared&                           shared = get_shared();
@@ -140,8 +147,8 @@ Dual_display_Android::Dual_display_Android() : m_jniEnv(static_cast<JNIEnv*>(SDL
 }
 
 Dual_display_Android::~Dual_display_Android() {
-	set_swapped(false);
-	set_enabled(false);
+	// The screens stay as they are: the activity closes its window itself. Moving
+	// SDL's view now would wake up SDL, which may already have quit.
 	m_jniEnv->DeleteGlobalRef(m_exultActivityObject);
 }
 

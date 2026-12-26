@@ -836,6 +836,33 @@ bool Image_window::create_scale_surfaces(int w, int h, int bpp) {
 }
 
 /*
+ *  Android replaces the surface of a window when the window moves to another
+ *  display or comes back from the background. SDL's GPU device only notices if
+ *  drawing on the old surface fails in a certain way: if the new one has another
+ *  size, SDL keeps asking the old one how to go on (as of SDL 3.4). Giving it the
+ *  window anew gets the new surface in any case.
+ */
+bool Image_window::renew_surface() {
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+	auto* device = static_cast<SDL_GPUDevice*>(
+			SDL_GetPointerProperty(SDL_GetRendererProperties(screen_renderer), SDL_PROP_RENDERER_GPU_DEVICE_POINTER, nullptr));
+	if (device != nullptr) {
+		SDL_ReleaseWindowFromGPUDevice(device, screen_window);
+		if (!SDL_ClaimWindowForGPUDevice(device, screen_window)) {
+			return false;
+		}
+		// The window now waits for the display again. Say so to the renderer, so
+		// that it doesn't skip the setting as unchanged.
+		int vsync = 1;
+		config->value("config/video/vsync", vsync, vsync);
+		SDL_SetRenderVSync(screen_renderer, 1);
+		SDL_SetRenderVSync(screen_renderer, vsync);
+	}
+#endif
+	return true;
+}
+
+/*
  *   Set up surfaces and scaler to call.
  */
 

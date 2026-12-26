@@ -46,6 +46,7 @@ public:
 		int      width     = 0;        // The part of it that we may use, in its own pixels.
 		int      height    = 0;
 		unsigned serial    = 0;    // Changes when all that was presented got lost.
+		unsigned window    = 0;    // Changes when the system gave the game's window a new surface.
 	};
 
 	struct Touch {

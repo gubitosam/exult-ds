@@ -163,6 +163,12 @@ void Dual_screen::set_playing(bool on) {
 void Dual_screen::update_connection() {
 	const Dual_display::Status status = display->get_status();
 	const bool                 on     = enabled && status.connected && status.width > 0 && status.height > 0;
+	// If this fails, it is tried again the next time.
+	if (window_serial != status.window && get_win()->renew_surface()) {
+		window_serial = status.window;
+		// Menus outside of the game only paint what changes.
+		get_win()->show();
+	}
 	if (on) {
 		if (serial != status.serial) {
 			serial = status.serial;

@@ -22,6 +22,7 @@ Based on Exult commit `7b2f844bf` (1.13.1git, 12 December 2026). New code is in 
 | --- | --- | --- |
 | `exult.{h,cc}` | creates and runs `Dual_screen`; `Resize_main_window()` for swapping | no effect |
 | `imagewin/imagewin.{h,cc}`, `iwin8.{h,cc}` | a `Second_view` draws the layers that are on the panel; layers outside of the screen are skipped | same picture |
+| `imagewin/imagewin.{h,cc}` | `renew_surface()`: SDL 3.4 can keep drawing on a surface that Android replaced, which left the game's screen black after a swap | also runs when the app comes back from the background |
 | `gumps/Gump_manager.cc`, `Gump.cc` | new windows are placed on the panel; the shortcut bar is hidden while there is a panel | no effect |
 | `gumps/gump_utils.h` | the panel also runs while a menu waits | no effect |
 | `gumps/GameDisplayOptions_gump.{h,cc}` | the setting "Second screen" | one more row |

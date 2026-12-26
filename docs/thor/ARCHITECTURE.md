@@ -1,6 +1,6 @@
 # Exult-Thor architecture report
 
-Dec 26, 2026 · @Michael
+December 26, 2026
 
 Exult-Thor is built on current upstream Exult, with the Exult-3DS touch panel ported onto a second Android display. It stays one app with one game engine and one save folder.
 
@@ -15,16 +15,21 @@ The base is [upstream Exult](https://github.com/exult/exult) at commit `7b2f844b
 
 ## How the parts fit together
 
-*Diagram: One engine draws both screens and receives touch from both (Exult-Thor parts; coloured boxes are new)*
+```
+   Exult engine                    Panel, keyboard and gamepad *
+   World, party, items,     <----  Ported from Exult-3DS.
+   conversations, saves            Touches become normal game input
+        |                               |
+   Image_window             <---->  Dual_screen *
+   Upstream drawing,                Layout, window placement,
+   scaling and layers               swap, recovery
+        |                               |
+   SDL window                       Dual_display *
+   Upper screen: the game           Lower screen. Android: a Presentation
+   with its touch and mouse         window. Desktop: a second window
+```
 
-Exult engine · World, party, items, conversations, saves · Short hooks only; no rules are copied\
-Panel, keyboard and gamepad · Ported from Exult-3DS · Touches become normal game input\
-Image\_window · Upstream drawing, scaling and layers\
-Dual\_screen · Layout, window placement, swap, recovery\
-SDL window · Upper screen, unchanged: · the game with its own touch and mouse\
-Dual\_display · Lower screen, one version per platform: · Android: a Presentation window · Desktop: a second window for testing
-
-The coloured parts are new. Only the bottom right box knows about Android; everything above it also runs on a PC.
+The parts with a * are new. Only `Dual_display` knows about Android; everything above it also runs on a PC.
 
 ## Important files and classes
 
@@ -36,7 +41,7 @@ The coloured parts are new. Only the bottom right box knows about Android; every
 | Gamepad | `dualscreen_pad.{h,cc}` | New. The 3DS button layout on a standard pad |
 | Screen interface | `dualscreen_display.h` (`Dual_display`) | New. Pixels out, touches in; one version per platform |
 | Desktop simulator | `dualscreen_sdl.{h,cc}` | New. Shows the panel in a second PC window for testing |
-| Android screen | `android/lib/src/DualDisplay_Android.cc`, `ExultActivity.java` | To do. Android’s second display and its touch |
+| Android screen | `android/lib/src/DualDisplay_Android.cc`, `SecondScreen.java` | New. Android’s second display and its touch |
 | Drawing | `imagewin/imagewin.{h,cc}` (`Image_window`) | Small. Lets a second view draw the layers below the game |
 | Windows | `gumps/Gump_manager.cc`, `Gump.cc` | Small. Places windows on the second screen |
 | Conversations | `usecode/conversation.{h,cc}` | Small. Lets the panel show the answers |
@@ -89,17 +94,15 @@ The other tools are a C++ compiler, autotools, Gradle 8.7 or newer and a JDK. No
 | Android’s bars cover part of the lower screen | The panel is laid out inside the area Android reports as free |
 | The lower display disappears or is taken by another app | Windows and answers return to the main screen; the panel comes back with the display |
 | Opening the panel steals gamepad input | Its window never takes focus |
-| The app opens on the lower screen | The launcher starts the game on the main display |
+| The app opens on the lower screen | Start it on the upper screen. The app doesn't move itself, because which display counts as the main one must first be seen on a real Thor |
 | Other displays, such as a TV or a cast, are taken for the Thor’s lower screen | The second screen can be turned off in the settings |
 | Text and pictures differ in the full games | Needs your own Black Gate and Serpent Isle files; so far only Exult’s free demo was used |
 
 ## Implementation sequence
 
 1. Study both codebases and build upstream unmodified on the desktop. **Done.**
-2. Port the panel, windows, keyboard and gamepad behind a screen interface, tested with a simulated second window. **Built; testing in progress.**
-3. Add the Android second display, with a small test app for display detection, drawing and touch.
-4. Build upstream’s unmodified Android app as a reference, then the Exult-Thor debug APK.
-5. Test saving, loading, swapping, pausing, reconnecting and speed.
-6. Write the build guide, change list and test record, then test on a real Thor.
-
-The panel came before the Android step because the Android tools are not available in the build environment yet. The simulator allowed that work to go on.
+2. Port the panel, windows, keyboard and gamepad behind a screen interface, tested with a simulated second window. **Done.**
+3. Add the Android second display, with a small test app for display detection, drawing and touch. **Done, in an emulator.**
+4. Build upstream’s unmodified Android app as a reference, then the Exult-Thor debug APK. **Done.**
+5. Test saving, loading, swapping, pausing, reconnecting and speed. **Done on a PC and in an emulator, with the demo game.** See [TESTING.md](TESTING.md).
+6. Write the build guide, change list and test record, then test on a real Thor. **The test on a Thor is still to do.**

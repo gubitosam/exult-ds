@@ -82,6 +82,7 @@ private:
 	SDL_Surface* picture = nullptr;    // What is on the second screen.
 	Layout       layout;
 	unsigned     serial         = 0;    // Of the display's contents.
+	unsigned     window_serial  = 0;    // Of the main window's surface.
 	bool         enabled        = false;
 	bool         swapped        = false;
 	bool         connected      = false;    // The second screen can be used.

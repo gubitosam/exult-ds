@@ -578,6 +578,10 @@ protected:
 	static float nativescale;
 
 public:
+	// Call this when the system replaced what the window draws on.
+	// Returns false if it can't be drawn on yet.
+	bool renew_surface();
+
 	inline struct SDL_Window* get_screen_window() const {
 		return screen_window;
 	}

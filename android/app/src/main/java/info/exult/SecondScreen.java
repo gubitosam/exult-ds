@@ -72,6 +72,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	private static native void nativeSurfaceChanged(Surface surface, int width, int height);
 	private static native void nativeSurfaceDestroyed();
 	private static native void nativeDisconnected();
+	private static native void nativeGameSurfaceChanged();
 	private static native void nativeTouch(int type, float x, float y);
 
 	private final ExultActivity  mActivity;
@@ -87,12 +88,30 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	private boolean              mStarted;
 	private int                  mFailures;
 
-	SecondScreen(ExultActivity activity, ViewGroup gameLayout, View gameView) {
+	SecondScreen(ExultActivity activity, ViewGroup gameLayout, SurfaceView gameView) {
 		mActivity       = activity;
 		mGameLayout     = gameLayout;
 		mGameView       = gameView;
 		mPanelView      = new PanelView(activity);
 		mDisplayManager = (DisplayManager)activity.getSystemService(Context.DISPLAY_SERVICE);
+		// SDL's own callback was added before, so SDL already knows the new
+		// surface when this one is called.
+		gameView.getHolder().addCallback(new SurfaceHolder.Callback() {
+			@Override
+			public void surfaceCreated(@NonNull SurfaceHolder holder) {
+				// surfaceChanged() always follows.
+			}
+
+			@Override
+			public void surfaceChanged(@NonNull SurfaceHolder holder, int format, int width, int height) {
+				nativeGameSurfaceChanged();
+			}
+
+			@Override
+			public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
+				// SDL puts the engine to sleep.
+			}
+		});
 	}
 
 	void setEnabled(boolean enabled) {

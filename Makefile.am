@@ -26,6 +26,9 @@ if ANDROID
 SUBDIRS += android/lib
 AM_CPPFLAGS += -I$(srcdir)/android/lib/include
 ANDROID_LIB = android/lib/src/libandroid.la
+# The system library with ANativeWindow. It is given here and not in
+# android/lib/src, where libtool would take it for our own libandroid.
+ANDROID_SYSLIB = -landroid
 endif
 
 EXULTSOURCES =	\
@@ -159,7 +162,7 @@ EXULTLIBS = \
 
 EXULTLIBADD = \
 	$(EXULTLIBS) $(PNG_LIBS) \
-	$(SDL_LIBS) $(SYSLIBS) $(x_libraries) $(ICON_FILE) \
+	$(SDL_LIBS) $(SYSLIBS) $(ANDROID_SYSLIB) $(x_libraries) $(ICON_FILE) \
 	$(ZLIB_LIBS) $(OGG_LIBS) $(MT32EMU_LIBS) $(FLUID_LIBS) $(ALSA_LIBS)
 
 EXULTDEPENDENCIES = $(ICON_FILE) $(EXULTLIBS)
