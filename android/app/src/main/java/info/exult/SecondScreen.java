@@ -69,8 +69,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	private static final int TOUCH_UP     = 2;
 	private static final int TOUCH_CANCEL = 3;
 
-	private static native void nativeSurfaceChanged(
-			Surface surface, int width, int height);
+	private static native void nativeSurfaceChanged(Surface surface, int width, int height);
 	private static native void nativeSurfaceDestroyed();
 	private static native void nativeDisconnected();
 	private static native void nativeTouch(int type, float x, float y);
@@ -93,8 +92,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 		mGameLayout     = gameLayout;
 		mGameView       = gameView;
 		mPanelView      = new PanelView(activity);
-		mDisplayManager = (DisplayManager)activity.getSystemService(
-				Context.DISPLAY_SERVICE);
+		mDisplayManager = (DisplayManager)activity.getSystemService(Context.DISPLAY_SERVICE);
 	}
 
 	void setEnabled(boolean enabled) {
@@ -168,11 +166,8 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	 */
 	private Display findDisplay() {
 		final Display own = mActivity.getWindowManager().getDefaultDisplay();
-		for (Display display : mDisplayManager.getDisplays(
-					 DisplayManager.DISPLAY_CATEGORY_PRESENTATION)) {
-			if (display.getDisplayId() != own.getDisplayId()
-				&& display.isValid()
-				&& display.getState() != Display.STATE_OFF) {
+		for (Display display : mDisplayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)) {
+			if (display.getDisplayId() != own.getDisplayId() && display.isValid() && display.getState() != Display.STATE_OFF) {
 				return display;
 			}
 		}
@@ -188,10 +183,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			return;
 		}
 		final Display display = mEnabled ? findDisplay() : null;
-		if (mWindow != null
-			&& (display == null
-				|| display.getDisplayId()
-						   != mWindow.getDisplay().getDisplayId())) {
+		if (mWindow != null && (display == null || display.getDisplayId() != mWindow.getDisplay().getDisplayId())) {
 			closeWindow();
 		}
 		if (display == null) {
@@ -206,8 +198,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 		final SecondWindow window = new SecondWindow(mActivity, display);
 		try {
 			window.show();
-		} catch (WindowManager.InvalidDisplayException
-				 | WindowManager.BadTokenException e) {
+		} catch (WindowManager.InvalidDisplayException | WindowManager.BadTokenException e) {
 			Log.w(TAG, "Can't use display " + display.getDisplayId(), e);
 			if (++mFailures < RETRIES) {
 				mHandler.postDelayed(mUpdate, RETRY_DELAY_MS);
@@ -217,9 +208,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			}
 			return;
 		}
-		Log.i(TAG,
-			  "Using display " + display.getDisplayId() + " (" +
-					  display.getName() + ")");
+		Log.i(TAG, "Using display " + display.getDisplayId() + " (" + display.getName() + ")");
 		mFailures = 0;
 		mWindow   = window;
 		// Android closes the window by itself if the display goes away or gets
@@ -275,10 +264,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	private static void attach(View view, ViewGroup parent) {
 		// Below the buttons that the activity has on top of the game.
 		parent.addView(
-				view, 0,
-				new ViewGroup.LayoutParams(
-						ViewGroup.LayoutParams.MATCH_PARENT,
-						ViewGroup.LayoutParams.MATCH_PARENT));
+				view, 0, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 	}
 
 	/**
@@ -299,14 +285,10 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			// Keys and the gamepad have to stay with the activity, even after
 			// this window was touched.
 			window.addFlags(
-					WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-					| WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-					| WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-					| WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
+					WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+					| WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
 			window.setBackgroundDrawableResource(android.R.color.black);
-			window.setLayout(
-					WindowManager.LayoutParams.MATCH_PARENT,
-					WindowManager.LayoutParams.MATCH_PARENT);
+			window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
 			WindowCompat.setDecorFitsSystemWindows(window, false);
 			setCancelable(false);
 
@@ -314,20 +296,15 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			// A window without focus may not be allowed to hide the system's
 			// bars: then stay clear of them.
 			ViewCompat.setOnApplyWindowInsetsListener(mContent, (v, insets) -> {
-				final Insets bars = insets.getInsets(
-						WindowInsetsCompat.Type.systemBars()
-						| WindowInsetsCompat.Type.displayCutout());
+				final Insets bars
+						= insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
 				v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
 				return insets;
 			});
 			setContentView(mContent);
 
-			final WindowInsetsControllerCompat controller
-					= WindowCompat.getInsetsController(
-							window, window.getDecorView());
-			controller.setSystemBarsBehavior(
-					WindowInsetsControllerCompat
-							.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+			final WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+			controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
 			controller.hide(WindowInsetsCompat.Type.systemBars());
 		}
 	}
@@ -335,8 +312,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 	/**
 	 * What the engine draws the panel on.
 	 */
-	private static final class PanelView
-			extends SurfaceView implements SurfaceHolder.Callback {
+	private static final class PanelView extends SurfaceView implements SurfaceHolder.Callback {
 		private int mPointer = MotionEvent.INVALID_POINTER_ID;
 
 		PanelView(Context context) {
@@ -352,9 +328,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 		}
 
 		@Override
-		public void surfaceChanged(
-				@NonNull SurfaceHolder holder, int format, int width,
-				int height) {
+		public void surfaceChanged(@NonNull SurfaceHolder holder, int format, int width, int height) {
 			nativeSurfaceChanged(holder.getSurface(), width, height);
 		}
 
@@ -378,8 +352,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			case MotionEvent.ACTION_MOVE: {
 				final int moved = event.findPointerIndex(mPointer);
 				if (moved >= 0) {
-					nativeTouch(
-							TOUCH_MOTION, event.getX(moved), event.getY(moved));
+					nativeTouch(TOUCH_MOTION, event.getX(moved), event.getY(moved));
 				}
 				break;
 			}
@@ -387,8 +360,7 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 			case MotionEvent.ACTION_POINTER_UP:
 				if (event.getPointerId(index) == mPointer) {
 					mPointer = MotionEvent.INVALID_POINTER_ID;
-					nativeTouch(
-							TOUCH_UP, event.getX(index), event.getY(index));
+					nativeTouch(TOUCH_UP, event.getX(index), event.getY(index));
 				}
 				break;
 			case MotionEvent.ACTION_CANCEL:
@@ -407,16 +379,14 @@ final class SecondScreen implements DisplayManager.DisplayListener {
 		// keys and the gamepad.
 		@Override
 		public boolean dispatchKeyEvent(KeyEvent event) {
-			return SDLActivity.handleKeyEvent(
-						   this, event.getKeyCode(), event, null)
-					|| super.dispatchKeyEvent(event);
+			return SDLActivity.handleKeyEvent(this, event.getKeyCode(), event, null) || super.dispatchKeyEvent(event);
 		}
 
 		@Override
 		public boolean onGenericMotionEvent(MotionEvent event) {
 			if (event.isFromSource(InputDevice.SOURCE_JOYSTICK)) {
-				return SDLActivity.getMotionListener().onGenericMotion(
-						this, event);
+				final OnGenericMotionListener listener = SDLActivity.getMotionListener();
+				return listener.onGenericMotion(this, event);
 			}
 			return super.onGenericMotionEvent(event);
 		}

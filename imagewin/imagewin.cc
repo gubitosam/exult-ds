@@ -2200,8 +2200,7 @@ void Image_window::composite_layers() {
 		if ((ui_layer_kind_mask & bit) == 0) {
 			continue;
 		}
-		if (lp->dest.size() == 1
-			&& (lp->dest[0].y >= static_cast<float>(display_height) || lp->dest[0].y + lp->dest[0].h <= 0)) {
+		if (lp->dest.size() == 1 && (lp->dest[0].y >= static_cast<float>(display_height) || lp->dest[0].y + lp->dest[0].h <= 0)) {
 			continue;    // All of it is on the second screen.
 		}
 		ordered.push_back(lp.get());

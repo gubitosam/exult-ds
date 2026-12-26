@@ -103,7 +103,8 @@ private:
 	int         back_left() const;
 	Answer_grid answer_grid() const;
 
-	void draw_picture(SDL_Surface* s, class Image_buffer8& from, int w, int h, int x, int y, int scale, const Color* one_color) const;
+	void draw_picture(
+			SDL_Surface* s, class Image_buffer8& from, int w, int h, int x, int y, int scale, const Color* one_color) const;
 	void draw_shape(SDL_Surface* s, Shape_frame* frame, int x, int y, int w, int h, bool enlarge) const;
 	void draw_text(SDL_Surface* s, const std::string& text, int x, int y, int align, Color c, int scale = 1) const;
 	void draw_member(SDL_Surface* s, const Member& m, Actor* act, int x, int y, int w, int h, bool down) const;
@@ -113,7 +114,7 @@ private:
 	void draw_answers(SDL_Surface* s) const;
 
 public:
-	static constexpr int bar_height = 28;    // Above the windows: party and the way back.
+	constexpr static int bar_height = 28;    // Above the windows: party and the way back.
 
 	void set_size(int w, int h) {
 		width  = w;

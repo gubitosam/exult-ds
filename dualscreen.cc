@@ -349,7 +349,9 @@ void Dual_screen::rearrange(const std::function<void()>& change) {
 		for (Gump* gump : *gwin->get_gump_man()) {
 			if (!gump->is_persistent()) {
 				const bool on_desk = connected && is_on_desk(gump);
-				places.push_back({gump, on_desk, on_desk ? get_desk_rect(gump) : SDL_FRect{0, 0, 0, 0}});
+				places.push_back({
+						gump, on_desk, on_desk ? get_desk_rect(gump) : SDL_FRect{0, 0, 0, 0}
+                });
 			}
 		}
 	}

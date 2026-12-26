@@ -43,7 +43,7 @@ class Dual_screen;
  *    Start  close, or game menu                 Select  swap the screens
  */
 class Dual_gamepad {
-	std::mutex            mutex;     // Events may come from any thread.
+	std::mutex            mutex;    // Events may come from any thread.
 	std::deque<SDL_Event> events;
 	std::atomic<bool>     listening{false};
 
@@ -52,9 +52,9 @@ class Dual_gamepad {
 	bool     walking  = false;    // Because of the D-pad.
 	float    stick_x = 0, stick_y = 0;
 	float    x = -1, y = -1;    // The pointer, in display coords. Not used yet: in the middle.
-	Uint64   last_move = 0;
-	Uint32   buttons   = 0;        // Mouse buttons held.
-	bool     on_panel  = false;    // The left one was pressed there.
+	Uint64   last_move  = 0;
+	Uint32   buttons    = 0;        // Mouse buttons held.
+	bool     on_panel   = false;    // The left one was pressed there.
 	bool     trigger[2] = {false, false};
 	bool     by_keys    = false;    // The D-pad chooses in a menu, not the pointer.
 
@@ -75,6 +75,7 @@ public:
 
 	void tick(Dual_screen& screen);
 	void discard();    // Forget what happened while it was not used.
+
 	// The pointer was moved by other means.
 	void set_pointer(float px, float py) {
 		x = px;

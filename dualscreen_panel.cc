@@ -87,28 +87,28 @@ namespace {
 	};
 
 	constexpr Button buttons[] = {
-			{SDLK_I,      801, 0xB40}, // Bag
-			{SDLK_B,      761, 0xB41}, // Spells
-			{SDLK_M,      178, 0xB42}, // Map
-			{SDLK_N,      797, 0xB43}, // Notes
-			{SDLK_K,      641, 0xB44}, // Keys
-			{SDLK_F,      377, 0xB45}, // Eat
-			{SDLK_C,      602, 0xB46}, // Combat
-			{SDLK_T,      722, 0xB47}, // Target
-			{SDLK_Z,      -1,  0xB48}, // Stats
-			{SDLK_ESCAPE, -1,  0xB49}, // Menu
+			{     SDLK_I, 801, 0xB40}, // Bag
+			{     SDLK_B, 761, 0xB41}, // Spells
+			{     SDLK_M, 178, 0xB42}, // Map
+			{     SDLK_N, 797, 0xB43}, // Notes
+			{     SDLK_K, 641, 0xB44}, // Keys
+			{     SDLK_F, 377, 0xB45}, // Eat
+			{     SDLK_C, 602, 0xB46}, // Combat
+			{     SDLK_T, 722, 0xB47}, // Target
+			{     SDLK_Z,  -1, 0xB48}, // Stats
+			{SDLK_ESCAPE,  -1, 0xB49}, // Menu
 	};
 	constexpr int n_buttons = static_cast<int>(std::size(buttons));
 	constexpr int per_row   = 5;
 
-	constexpr int strip_height     = 18;    // Day, gold and load.
-	constexpr int max_button       = 74;    // Height of the shortcuts.
-	constexpr int details_height   = 24;    // Name and health below a portrait.
-	constexpr int least_member     = 74;    // What a portrait and the bars need.
-	constexpr int tab_width        = 28;    // Portraits above the windows.
-	constexpr int max_members      = 8;
-	constexpr int back_width       = 66;    // At least.
-	constexpr int gold_shape       = 644;
+	constexpr int strip_height      = 18;    // Day, gold and load.
+	constexpr int max_button        = 74;    // Height of the shortcuts.
+	constexpr int details_height    = 24;    // Name and health below a portrait.
+	constexpr int least_member      = 74;    // What a portrait and the bars need.
+	constexpr int tab_width         = 28;    // Portraits above the windows.
+	constexpr int max_members       = 8;
+	constexpr int back_width        = 66;    // At least.
+	constexpr int gold_shape        = 644;
 	constexpr int max_answer_height = 48;
 
 	using Color = Dual_panel::Color;

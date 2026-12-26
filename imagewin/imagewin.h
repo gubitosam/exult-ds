@@ -738,7 +738,7 @@ public:
 	 *  on that screen.
 	 */
 	struct Second_view {
-		float left;     // Upper left corner, in display coords.
+		float left;    // Upper left corner, in display coords.
 		float top;
 		float scale;    // Display units per pixel of the second screen.
 		int   width;    // Size, in pixels of the second screen.
@@ -754,9 +754,9 @@ public:
 
 private:
 	struct Second_view_layer {
-		int           handle;
-		uint32        hash;
-		SDL_Rect      at;    // In pixels of the second screen.
+		int      handle;
+		uint32   hash;
+		SDL_Rect at;    // In pixels of the second screen.
 
 		bool operator==(const Second_view_layer& o) const {
 			return handle == o.handle && hash == o.hash && at.x == o.at.x && at.y == o.at.y && at.w == o.at.w && at.h == o.at.h;

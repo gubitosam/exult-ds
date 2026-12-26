@@ -22,7 +22,6 @@
 #	include <config.h>
 #endif
 
-#include "dualscreen.h"
 #include "effects.h"
 
 #include "Audio.h"
@@ -35,6 +34,7 @@
 #include "chunks.h"
 #include "databuf.h"
 #include "dir.h"
+#include "dualscreen.h"
 #include "egg.h"
 #include "game.h"
 #include "gameclk.h"

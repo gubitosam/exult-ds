@@ -42,8 +42,10 @@ namespace {
 	};
 
 	Shared& get_shared() {
-		static Shared shared;
-		return shared;
+		// Never destroyed, because Java's thread is still there while the
+		// engine's leaves with exit().
+		static auto* shared = new Shared;
+		return *shared;
 	}
 
 	// Call this with the mutex locked.
@@ -63,8 +65,8 @@ namespace {
 	}
 }    // namespace
 
-extern "C" JNIEXPORT void JNICALL Java_info_exult_SecondScreen_nativeSurfaceChanged(
-		JNIEnv* env, jclass self, jobject surface, jint width, jint height) {
+extern "C" JNIEXPORT void JNICALL
+		Java_info_exult_SecondScreen_nativeSurfaceChanged(JNIEnv* env, jclass self, jobject surface, jint width, jint height) {
 	ignore_unused_variable_warning(self);
 	Shared&                           shared = get_shared();
 	const std::lock_guard<std::mutex> lock(shared.mutex);
@@ -107,9 +109,9 @@ extern "C" JNIEXPORT void JNICALL
 	ignore_unused_variable_warning(env, self);
 	using Touch = Dual_display::Touch;
 	Touch touch;
-	touch.type = static_cast<Touch::Type>(type);
-	touch.x    = x;
-	touch.y    = y;
+	touch.type                               = static_cast<Touch::Type>(type);
+	touch.x                                  = x;
+	touch.y                                  = y;
 	Shared&                           shared = get_shared();
 	const std::lock_guard<std::mutex> lock(shared.mutex);
 	if (touch.type == Touch::motion) {
@@ -209,9 +211,10 @@ bool Dual_display_Android::present(SDL_Surface* picture, const SDL_Rect& area, i
 				last_row = row;
 				std::fill(line.begin(), line.end(), to_android(0));
 				if (row >= 0) {
-					const auto* from = reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(picture->pixels) + row * picture->pitch);
-					const int   from_x = std::max(x0, left);
-					const int   to_x   = std::min(x1, left + picture->w * scale);
+					const auto* from = reinterpret_cast<const uint32_t*>(
+							static_cast<const uint8_t*>(picture->pixels) + row * picture->pitch);
+					const int from_x = std::max(x0, left);
+					const int to_x   = std::min(x1, left + picture->w * scale);
 					for (int x = from_x; x < to_x; ++x) {
 						line[static_cast<size_t>(x - x0)] = to_android(from[(x - left) / scale]);
 					}

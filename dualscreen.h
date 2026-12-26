@@ -81,9 +81,9 @@ private:
 	SDL_Surface* base    = nullptr;    // The panel or keyboard without anything on it.
 	SDL_Surface* picture = nullptr;    // What is on the second screen.
 	Layout       layout;
-	unsigned     serial  = 0;    // Of the display's contents.
-	bool         enabled = false;
-	bool         swapped = false;
+	unsigned     serial         = 0;    // Of the display's contents.
+	bool         enabled        = false;
+	bool         swapped        = false;
 	bool         connected      = false;    // The second screen can be used.
 	bool         playing        = false;    // In the game, not in a menu.
 	bool         redraw         = true;     // Everything has to be drawn.
@@ -181,7 +181,7 @@ public:
 	// The desk
 	bool is_on_desk(float display_y) const;    // Is it on that side of the screen's edge?
 	bool is_on_desk(const Gump* gump) const;
-	void place_gump(Gump* gump);               // Give a gump that was opened a place there.
+	void place_gump(Gump* gump);                // Give a gump that was opened a place there.
 	bool is_gump_at(float x, float y) const;    // At a point in panel pixels?
 
 	void to_desk(float& x, float& y) const {    // Display coords. to panel pixels...
