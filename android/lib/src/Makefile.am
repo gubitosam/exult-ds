@@ -5,4 +5,8 @@ AM_CPPFLAGS = -I$(top_srcdir)/android/lib/include -I$(top_srcdir) \
 noinst_LTLIBRARIES = libandroid.la
 
 libandroid_la_SOURCES = \
+	DualDisplay_Android.cc \
 	TouchUI_Android.cc
+
+# For ANativeWindow
+libandroid_la_LIBADD = -landroid

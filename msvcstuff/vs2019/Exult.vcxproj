@@ -405,6 +405,11 @@ for /f "tokens=* delims=" %%u in ('git ls-remote --get-url') do echo #define GIT
     <ClCompile Include="..\..\conf\XMLEntity.cc" />
     <ClCompile Include="..\..\dir.cc" />
     <ClCompile Include="..\..\drag.cc" />
+    <ClCompile Include="..\..\dualscreen.cc" />
+    <ClCompile Include="..\..\dualscreen_kbd.cc" />
+    <ClCompile Include="..\..\dualscreen_pad.cc" />
+    <ClCompile Include="..\..\dualscreen_panel.cc" />
+    <ClCompile Include="..\..\dualscreen_sdl.cc" />
     <ClCompile Include="..\..\effects.cc" />
     <ClCompile Include="..\..\exult.cc" />
     <ClCompile Include="..\..\exultmenu.cc" />
@@ -632,6 +637,12 @@ for /f "tokens=* delims=" %%u in ('git ls-remote --get-url') do echo #define GIT
     <ClInclude Include="..\..\conf\XMLEntity.h" />
     <ClInclude Include="..\..\dir.h" />
     <ClInclude Include="..\..\drag.h" />
+    <ClInclude Include="..\..\dualscreen.h" />
+    <ClInclude Include="..\..\dualscreen_display.h" />
+    <ClInclude Include="..\..\dualscreen_kbd.h" />
+    <ClInclude Include="..\..\dualscreen_pad.h" />
+    <ClInclude Include="..\..\dualscreen_panel.h" />
+    <ClInclude Include="..\..\dualscreen_sdl.h" />
     <ClInclude Include="..\..\effects.h" />
     <ClInclude Include="..\..\exult.h" />
     <ClInclude Include="..\..\exulticon.h" />

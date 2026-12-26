@@ -51,7 +51,7 @@ class Dual_gamepad {
 	unsigned dpad_tap = 0;        // Pressed since the last time, even if already let go.
 	bool     walking  = false;    // Because of the D-pad.
 	float    stick_x = 0, stick_y = 0;
-	float    x = 0, y = 0;    // The pointer, in display coords.
+	float    x = -1, y = -1;    // The pointer, in display coords. Not used yet: in the middle.
 	Uint64   last_move = 0;
 	Uint32   buttons   = 0;        // Mouse buttons held.
 	bool     on_panel  = false;    // The left one was pressed there.

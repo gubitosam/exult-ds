@@ -139,6 +139,11 @@ void Dual_gamepad::tick(Dual_screen& screen) {
 		const std::lock_guard<std::mutex> lock(mutex);
 		todo.swap(events);
 	}
+	if (x < 0) {
+		Image_window8* win = Game_window::get_instance()->get_win();
+		x                  = win->get_display_width() / 2.f;
+		y                  = win->get_display_height() / 2.f;
+	}
 	for (const SDL_Event& event : todo) {
 		handle_event(screen, event);
 	}
@@ -282,7 +287,10 @@ void Dual_gamepad::move_pointer(const Dual_screen& screen) {
 		if (screen.is_on_desk(y)) {
 			nx = std::clamp(nx, first, last);
 		} else if (screen.is_on_desk(ny) && (nx < first || nx > last)) {
-			ny = std::clamp(ny, 0.f, win_height - 1);
+			// Slide along the edge, to where the other screen is.
+			const float slide = distance * std::fabs(stick_y) / size;
+			nx                = nx < first ? std::min(nx + slide, first) : std::max(nx - slide, last);
+			ny                = std::clamp(ny, 0.f, win_height - 1);
 		}
 		top    = std::min(top, desk.top);
 		bottom = std::max(bottom, desk.top + height);

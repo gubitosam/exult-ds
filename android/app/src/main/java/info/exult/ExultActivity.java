@@ -226,6 +226,47 @@ public class ExultActivity extends SDLActivity {
 		});
 	}
 
+	private SecondScreen m_secondScreen;
+
+	/**
+	 * Called by the engine: use a second display, if there is one.
+	 */
+	public void setSecondScreenEnabled(boolean enabled) {
+		runOnUiThread(() -> m_secondScreen.setEnabled(enabled));
+	}
+
+	/**
+	 * Called by the engine: show the game on the second display, and the panel
+	 * here.
+	 */
+	public void setScreensSwapped(boolean swapped) {
+		runOnUiThread(() -> m_secondScreen.setSwapped(swapped));
+	}
+
+	@Override
+	protected void onStart() {
+		super.onStart();
+		if (m_secondScreen != null) {
+			m_secondScreen.onStart();
+		}
+	}
+
+	@Override
+	protected void onStop() {
+		if (m_secondScreen != null) {
+			m_secondScreen.onStop();
+		}
+		super.onStop();
+	}
+
+	@Override
+	protected void onDestroy() {
+		if (m_secondScreen != null) {
+			m_secondScreen.onDestroy();
+		}
+		super.onDestroy();
+	}
+
 	private TextView m_escTextView;
 	private TextView m_pauseTextView;
 
@@ -262,7 +303,8 @@ public class ExultActivity extends SDLActivity {
 				= WindowManager.LayoutParams
 						  .LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
 
-		m_instance = this;
+		m_instance     = this;
+		m_secondScreen = new SecondScreen(this, mLayout, mSurface);
 
 		m_escTextView = new TextView(this);
 		m_escTextView.setId(View.generateViewId());
