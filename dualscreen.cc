@@ -181,9 +181,7 @@ void Dual_screen::update_connection() {
 	}
 	if (swap_wanted && !Game_window::get_instance()->is_dragging() && touching == Touching::nothing) {
 		swap_wanted = false;
-		if (connected || swapped) {
-			apply_swap();
-		}
+		apply_swap();
 	}
 	if (!connected) {
 		return;

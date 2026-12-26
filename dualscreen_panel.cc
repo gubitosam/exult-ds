@@ -181,6 +181,16 @@ Dual_panel::Mode Dual_panel::current_mode(const Dual_screen& screen, const std::
 	if (!screen.is_playing() || gwin->get_main_actor() == nullptr) {
 		return Mode::empty;
 	}
+	// A menu or a question comes before everything else.
+	bool windows = false;
+	for (const Gump* gump : *gwin->get_gump_man()) {
+		if (!gump->is_persistent() && screen.is_on_desk(gump)) {
+			if (gump->is_modal()) {
+				return Mode::modal;
+			}
+			windows = true;
+		}
+	}
 	const bool picking = g_waiting_for_click && Mouse::mouse()->get_shape() != Mouse::hand;
 	if (const Conversation* conv = gwin->get_usecode()->get_conversation()) {
 		answers = conv->get_choices();
@@ -194,20 +204,8 @@ Dual_panel::Mode Dual_panel::current_mode(const Dual_screen& screen, const std::
 	if (g_waiting_for_click && !picking) {
 		return Mode::talk;
 	}
-	bool modal = false;
-	for (const Gump* gump : *gwin->get_gump_man()) {
-		if (!gump->is_persistent() && screen.is_on_desk(gump)) {
-			if (!gump->is_modal()) {
-				return Mode::windows;
-			}
-			modal = true;
-		}
-	}
-	if (modal) {
-		return Mode::modal;
-	}
 	// Stay the same while a window is being moved.
-	if (shown.mode == Mode::windows && gwin->get_dragging_gump() != nullptr) {
+	if (windows || (shown.mode == Mode::windows && gwin->get_dragging_gump() != nullptr)) {
 		return Mode::windows;
 	}
 	return picking ? Mode::pick : Mode::panel;

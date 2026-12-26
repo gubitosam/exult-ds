@@ -62,6 +62,7 @@ private:
 		id_android_autolaunch,
 		id_language,
 		id_fonts,
+		id_second_screen,
 
 		id_count
 	};
@@ -98,6 +99,10 @@ public:
 		language = state;
 	}
 
+	void toggle_second_screen(int state) {
+		second_screen = state;
+	}
+
 	void toggle_fonts(int state) {
 		fonts = state;
 	}
@@ -131,6 +136,7 @@ public:
 	}
 
 private:
+	int second_screen = 0;    // 0 = not used, 1 = panel, 2 = game.
 	int android_autolaunch;
 	static bool (*Android_getAutoLaunch)();
 	static void (*Android_setAutoLaunch)(bool);

@@ -131,7 +131,9 @@ void Dual_display_sdl::set_sizes() {
 }
 
 Dual_display::Status Dual_display_sdl::get_status() {
-	if (window != nullptr) {
+	if (window != nullptr && !status.connected) {
+		SDL_HideWindow(window);    // It was closed.
+	} else if (window != nullptr) {
 		int w;
 		int h;
 		SDL_GetWindowSizeInPixels(window, &w, &h);
@@ -207,7 +209,6 @@ bool Dual_display_sdl::handle_event(const SDL_Event& event) {
 			status.serial++;
 		} else if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
 			status.connected = false;
-			SDL_HideWindow(window);
 		}
 		return false;
 	}

@@ -163,6 +163,10 @@ void Gump::center_rect_on_screen(const TileRect& rect) {
 }
 
 void Gump::set_pos() {
+	Dual_screen* screen = Dual_screen::get_desk();
+	if (screen != nullptr && !screen->is_on_desk(this)) {
+		screen = nullptr;
+	}
 	// reset coords to 0 while getting rect
 	x         = 0;
 	y         = 0;
@@ -170,6 +174,9 @@ void Gump::set_pos() {
 	// mark old position dirty
 	gwin->add_dirty(rect);
 	center_rect_on_screen(rect);
+	if (screen != nullptr) {
+		screen->place_gump(this);    // Stay on the second screen.
+	}
 
 	// mark new position dirty
 	gwin->add_dirty(get_rect());
