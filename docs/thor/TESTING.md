@@ -2,7 +2,7 @@
 
 As of 26 December 2026.
 
-**On a real AYN Thor**, the owner of one installed both apps that day. The display test app "seems to be working perfectly", and Exult DS "seems to be working great". Which game, screens and buttons were tried was not written down, so the list at the end is still open.
+**On a real AYN Thor**, the owner of one installed both apps that day. The display test app "seems to be working perfectly", and Exult DS "seems to be working great". The game was *The Black Gate*. Which windows and buttons were tried was not written down, so the list at the end is still open.
 
 Everything else below was tested without a Thor, and with Exult's free demo game, because the files of *The Black Gate* and *Serpent Isle* can't be included. The demo has the same windows and rules, but few items, plain pictures and little conversation.
 
