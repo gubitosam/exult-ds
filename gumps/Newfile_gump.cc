@@ -195,6 +195,14 @@ bool Newfile_gump::is_draggable() const {
 	return touchui == nullptr && Modal_gump::is_draggable();
 }
 
+// Hide the on-screen keyboard once there is no name to be typed anymore.
+void Newfile_gump::stop_text_input() {
+	SDL_Window* window = gwin->get_win()->get_screen_window();
+	if (touchui != nullptr && SDL_TextInputActive(window)) {
+		SDL_StopTextInput(window);
+	}
+}
+
 void Newfile_gump::SetTextInputArea(SDL_Window* window) {
 	const int line     = selected - list_position;
 	const int text_gx  = x + fieldx + textx;
@@ -240,6 +248,7 @@ Newfile_gump::Newfile_gump()
  */
 
 Newfile_gump::~Newfile_gump() {
+	stop_text_input();
 	gwin->get_tqueue()->resume(SDL_GetTicks());
 	FreeSaveGameDetails();
 	if (touchui != nullptr) {
@@ -275,6 +284,7 @@ void Newfile_gump::load() {
 
 	// Reset Selection
 	selected = -3;
+	stop_text_input();
 
 	buttons[id_load].reset();
 	buttons[id_save].reset();
@@ -318,6 +328,7 @@ void Newfile_gump::save() {
 
 	// Reset everything
 	selected = -3;
+	stop_text_input();
 
 	buttons[id_load].reset();
 	buttons[id_save].reset();
@@ -353,6 +364,7 @@ void Newfile_gump::delete_file() {
 
 	// Reset everything
 	selected = -3;
+	stop_text_input();
 
 	buttons[id_load].reset();
 	buttons[id_save].reset();
