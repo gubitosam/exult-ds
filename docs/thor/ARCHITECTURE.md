@@ -104,5 +104,5 @@ The other tools are a C++ compiler, autotools, Gradle 8.7 or newer and a JDK. No
 2. Port the panel, windows, keyboard and gamepad behind a screen interface, tested with a simulated second window. **Done.**
 3. Add the Android second display, with a small test app for display detection, drawing and touch. **Done, in an emulator.**
 4. Build upstream’s unmodified Android app as a reference, then the Exult-Thor debug APK. **Done.**
-5. Test saving, loading, swapping, pausing, reconnecting and speed. **Done on a PC and in an emulator, with the demo game.** See [TESTING.md](TESTING.md).
+5. Test saving, loading, swapping, pausing and reconnecting. **Done on a PC or in an emulator, with the demo game.** See [TESTING.md](TESTING.md). Speed still has to be measured on a Thor.
 6. Write the build guide, change list and test record, then test on a real Thor. **The test on a Thor is still to do.**
