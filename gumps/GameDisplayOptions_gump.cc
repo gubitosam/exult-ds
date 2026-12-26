@@ -46,6 +46,7 @@
 #include "Gump_manager.h"
 #include "ShortcutBar_gump.h"
 #include "Text_button.h"
+#include "dualscreen.h"
 #include "exult.h"
 #include "font.h"
 #include "game.h"
@@ -216,6 +217,22 @@ public:
 		return get_text_msg(0x5D7 - msg_file_start);
 	}
 
+	static auto Secondscreen_() {
+		return get_text_msg(0xB50 - msg_file_start);
+	}
+
+	static auto Off() {
+		return get_text_msg(0xB51 - msg_file_start);
+	}
+
+	static auto Panel() {
+		return get_text_msg(0xB52 - msg_file_start);
+	}
+
+	static auto Game() {
+		return get_text_msg(0xB53 - msg_file_start);
+	}
+
 	static auto Fonts_() {
 		return get_text_msg(0x5D8 - msg_file_start);
 	}
@@ -349,6 +366,13 @@ void GameDisplayOptions_gump::build_buttons() {
 			this, &GameDisplayOptions_gump::toggle_fonts, fonts_txt, fonts, get_button_pos_for_label(Strings::Fonts_()),
 			yForRow(++y_index), large_size);
 
+	if (Dual_screen::get() != nullptr) {
+		auto second_screen_txt    = std::vector<std::string>{Strings::Off(), Strings::Panel(), Strings::Game()};
+		buttons[id_second_screen] = std::make_unique<GameDisplayTextToggle>(
+				this, &GameDisplayOptions_gump::toggle_second_screen, second_screen_txt, second_screen,
+				get_button_pos_for_label(Strings::Secondscreen_()), yForRow(++y_index), large_size);
+	}
+
 	// Risize to fit all
 	ResizeWidthToFitWidgets(tcb::span(buttons.data() + id_first, id_count));
 
@@ -382,6 +406,9 @@ void GameDisplayOptions_gump::load_settings() {
 	smooth_scrolling = gwin->is_lerping_enabled() / 25;
 
 	android_autolaunch = Android_getAutoLaunch ? Android_getAutoLaunch() : 0;
+	if (const Dual_screen* screen = Dual_screen::get()) {
+		second_screen = !screen->is_enabled() ? 0 : (screen->is_swapped() ? 2 : 1);
+	}
 	config->value("config/gameplay/language", value, "");
 	Pentagram::tolower(value);
 	if (value == "en") {
@@ -408,7 +435,8 @@ void GameDisplayOptions_gump::load_settings() {
 }
 
 GameDisplayOptions_gump::GameDisplayOptions_gump() : Modal_gump(nullptr, -1) {
-	SetProceduralBackground(TileRect(0, 0, 100, yForRow(13)), -1);
+	const int button_row = Dual_screen::get() != nullptr ? 13 : 12;
+	SetProceduralBackground(TileRect(0, 0, 100, yForRow(button_row + 1)), -1);
 
 	for (auto& btn : buttons) {
 		btn.reset();
@@ -416,13 +444,13 @@ GameDisplayOptions_gump::GameDisplayOptions_gump() : Modal_gump(nullptr, -1) {
 
 	// Ok
 	buttons[id_ok] = std::make_unique<GameDisplayOptions_button>(
-			this, &GameDisplayOptions_gump::close, Strings::OK(), 15, yForRow(12), 50);
+			this, &GameDisplayOptions_gump::close, Strings::OK(), 15, yForRow(button_row), 50);
 	// Help
 	buttons[id_help] = std::make_unique<GameDisplayOptions_button>(
-			this, &GameDisplayOptions_gump::help, Strings::HELP(), 50, yForRow(12), 50);
+			this, &GameDisplayOptions_gump::help, Strings::HELP(), 50, yForRow(button_row), 50);
 	// Cancel
 	buttons[id_cancel] = std::make_unique<GameDisplayOptions_button>(
-			this, &GameDisplayOptions_gump::cancel, Strings::CANCEL(), 75, yForRow(12), 50);
+			this, &GameDisplayOptions_gump::cancel, Strings::CANCEL(), 75, yForRow(button_row), 50);
 
 	load_settings();
 	build_buttons();
@@ -491,6 +519,9 @@ void GameDisplayOptions_gump::save_settings() {
 	}
 
 	config->write_back();
+	if (Dual_screen* screen = Dual_screen::get()) {
+		screen->change_settings(second_screen != 0, second_screen == 2);
+	}
 }
 
 void GameDisplayOptions_gump::paint() {
@@ -527,6 +558,9 @@ void GameDisplayOptions_gump::paint() {
 	}
 	if (buttons[id_fonts]) {
 		font->paint_text(iwin->get_ib8(), Strings::Fonts_(), x + label_margin, y + yForRow(++y_index) + 1);
+	}
+	if (buttons[id_second_screen]) {
+		font->paint_text(iwin->get_ib8(), Strings::Secondscreen_(), x + label_margin, y + yForRow(++y_index) + 1);
 	}
 	gwin->set_painted();
 }

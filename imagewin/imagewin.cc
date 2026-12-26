@@ -47,7 +47,9 @@ Boston, MA  02111-1307, USA.
 #include "scalefx_gpu_ui.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <iostream>
 #include <string>
 
@@ -830,6 +832,33 @@ bool Image_window::create_scale_surfaces(int w, int h, int bpp) {
 	set_ui_layer_config(UiLayerFullScreenBilinear, w, h, NoScaler, Fill, bilinear, true);
 	set_ui_layer_config(UiLayerFullScreenPoint, w, h, NoScaler, Fill, point, true);
 
+	return true;
+}
+
+/*
+ *  Android replaces the surface of a window when the window moves to another
+ *  display or comes back from the background. SDL's GPU device only notices if
+ *  drawing on the old surface fails in a certain way: if the new one has another
+ *  size, SDL keeps asking the old one how to go on (as of SDL 3.4). Giving it the
+ *  window anew gets the new surface in any case.
+ */
+bool Image_window::renew_surface() {
+#if SDL_VERSION_ATLEAST(3, 4, 0)
+	auto* device = static_cast<SDL_GPUDevice*>(
+			SDL_GetPointerProperty(SDL_GetRendererProperties(screen_renderer), SDL_PROP_RENDERER_GPU_DEVICE_POINTER, nullptr));
+	if (device != nullptr) {
+		SDL_ReleaseWindowFromGPUDevice(device, screen_window);
+		if (!SDL_ClaimWindowForGPUDevice(device, screen_window)) {
+			return false;
+		}
+		// The window now waits for the display again. Say so to the renderer, so
+		// that it doesn't skip the setting as unchanged.
+		int vsync = 1;
+		config->value("config/video/vsync", vsync, vsync);
+		SDL_SetRenderVSync(screen_renderer, 1);
+		SDL_SetRenderVSync(screen_renderer, vsync);
+	}
+#endif
 	return true;
 }
 
@@ -2198,6 +2227,9 @@ void Image_window::composite_layers() {
 		if ((ui_layer_kind_mask & bit) == 0) {
 			continue;
 		}
+		if (lp->dest.size() == 1 && (lp->dest[0].y >= static_cast<float>(display_height) || lp->dest[0].y + lp->dest[0].h <= 0)) {
+			continue;    // All of it is on the second screen.
+		}
 		ordered.push_back(lp.get());
 	}
 	if (ordered.empty()) {
@@ -2336,6 +2368,86 @@ void Image_window::UpdateRect(SDL_FRect* dirtyRect, SDL_FRect* fullRect, bool fo
 			const char* err = SDL_GetError();
 			std::cerr << "SDL_RenderPresent failed: " << (err ? err : "") << std::endl;
 			SDL_ClearError();
+		}
+	}
+}
+
+uint32 Image_window::Layer::get_hash() {
+	if (hash_change != changes) {
+		hash_change     = changes;
+		hash            = 2166136261u;    // FNV-1a.
+		const auto* row = static_cast<const Uint8*>(surface->pixels) + guard_band * surface->pitch + guard_band;
+		for (int y = 0; y < logh; y++, row += surface->pitch) {
+			for (int x = 0; x < logw; x++) {
+				hash = (hash ^ row[x]) * 16777619u;
+			}
+		}
+	}
+	return hash;
+}
+
+SDL_Rect Image_window::second_view_changes(const Second_view& view) {
+	const auto to_pixels = [&view](float f) {
+		return static_cast<int>(std::lround(f / view.scale));
+	};
+	const SDL_Rect                 all = {0, 0, view.width, view.height};
+	std::vector<Second_view_layer> now;
+	for (size_t i = 0; i < layers.size(); i++) {
+		Layer* layer = layers[i].get();
+		if (!layer || !layer->visible || !layer->buf || layer->dest.empty()) {
+			continue;
+		}
+		const SDL_FRect& d  = layer->dest[0];
+		const SDL_Rect   at = {to_pixels(d.x - view.left), to_pixels(d.y - view.top), to_pixels(d.w), to_pixels(d.h)};
+		if (SDL_HasRectIntersection(&at, &all)) {
+			now.push_back({static_cast<int>(i), layer->get_hash(), at});
+		}
+	}
+	std::stable_sort(now.begin(), now.end(), [this](const Second_view_layer& a, const Second_view_layer& b) {
+		return layers[a.handle]->z < layers[b.handle]->z;
+	});
+	// Whatever is not in both lists has to be drawn, where it was and where it is.
+	SDL_Rect   area  = {0, 0, 0, 0};
+	const auto apart = [&area](const std::vector<Second_view_layer>& from, const std::vector<Second_view_layer>& in) {
+		std::vector<int> same;
+		for (const Second_view_layer& b : from) {
+			if (std::find(in.begin(), in.end(), b) != in.end()) {
+				same.push_back(b.handle);
+			} else {
+				SDL_GetRectUnion(&area, &b.at, &area);
+			}
+		}
+		return same;
+	};
+	const auto same_before = apart(second_view_layers, now);
+	const auto same_now    = apart(now, second_view_layers);
+	if (same_before != same_now) {
+		area = all;    // One went over another.
+	}
+	second_view_layers = std::move(now);
+	if (!SDL_GetRectIntersection(&area, &all, &area)) {
+		area = {0, 0, 0, 0};
+	}
+	return area;
+}
+
+void Image_window::second_view_draw(SDL_Surface* to, const SDL_Rect& area, const uint32* pixels) const {
+	for (const Second_view_layer& b : second_view_layers) {
+		const Layer* layer = b.handle < static_cast<int>(layers.size()) ? layers[b.handle].get() : nullptr;
+		SDL_Rect     r;
+		if (!layer || !SDL_GetRectIntersection(&b.at, &area, &r)) {
+			continue;
+		}
+		const auto* from = static_cast<const Uint8*>(layer->surface->pixels) + guard_band * layer->surface->pitch + guard_band;
+		for (int y = r.y; y < r.y + r.h; y++) {
+			const Uint8* src = from + static_cast<ptrdiff_t>((y - b.at.y) * layer->logh / b.at.h) * layer->surface->pitch;
+			Uint8*       dst = static_cast<Uint8*>(to->pixels) + static_cast<ptrdiff_t>(y) * to->pitch + r.x * sizeof(uint32);
+			for (int x = r.x; x < r.x + r.w; x++, dst += sizeof(uint32)) {
+				const Uint8 pix = src[(x - b.at.x) * layer->logw / b.at.w];
+				if (layer->is_opaque() || pix != layer->transparent) {
+					std::memcpy(dst, &pixels[pix], sizeof(uint32));
+				}
+			}
 		}
 	}
 }

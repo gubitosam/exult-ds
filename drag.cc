@@ -33,6 +33,7 @@
 #include "barge.h"
 #include "cheat.h"
 #include "chunks.h"
+#include "dualscreen.h"
 #include "effects.h"
 #include "gamemap.h"
 #include "gamerend.h"
@@ -247,7 +248,11 @@ bool Dragging_info::start(
 	rect.enlarge(deltax > deltay ? deltax : deltay);
 
 	TileRect crect = gwin->clip_to_win(rect);
-	gwin->paint(crect);    // Paint over obj's. area.
+	if (crect.w > 0 && crect.h > 0) {
+		gwin->paint(crect);    // Paint over obj's. area.
+	} else {
+		gwin->paint();    // It was on the second screen.
+	}
 	return true;
 }
 
@@ -398,6 +403,9 @@ void Dragging_info::paint_obj_to_layer() {
 	int cx;
 	int cy;
 	iwin->game_to_screen(mousex, mousey, false, cx, cy);
+	if (const Dual_screen* screen = Dual_screen::get_desk(); screen != nullptr && screen->is_on_desk(static_cast<float>(cy))) {
+		sx = sy = screen->get_layout().unit;    // Like in the gumps there.
+	}
 	const float ox = static_cast<float>(cx) + static_cast<float>(paintx - mousex) * sx;
 	const float oy = static_cast<float>(cy) + static_cast<float>(painty - mousey) * sy;
 	const int   dx = static_cast<int>(ox - xleft * sx);

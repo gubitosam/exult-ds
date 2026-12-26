@@ -42,6 +42,7 @@ class GammaTable;
 class Image_window8 : public Image_window {
 	unsigned char  colors[768];    // Palette.
 	Image_buffer8* ib8;            // Cast to 8-bit buffer.
+	Image_buffer8* main_ib8;       // The window's own one, even while drawing goes to a layer.
 
 	static GammaTable<unsigned char> GammaRed;
 	static GammaTable<unsigned char> GammaGreen;
@@ -69,6 +70,10 @@ public:
 
 	Image_buffer8* get_render_buffer() const {
 		return ib8;
+	}
+
+	Image_buffer8* get_main_buffer() const {
+		return main_ib8;
 	}
 
 	// Set palette.

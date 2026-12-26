@@ -188,6 +188,7 @@ protected:
 
 	void PaintSaveName(int line);
 	void SetTextInputArea(SDL_Window* window);
+	void stop_text_input();
 
 public:
 	Newfile_gump();

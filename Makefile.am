@@ -26,6 +26,9 @@ if ANDROID
 SUBDIRS += android/lib
 AM_CPPFLAGS += -I$(srcdir)/android/lib/include
 ANDROID_LIB = android/lib/src/libandroid.la
+# The system library with ANativeWindow. It is given here and not in
+# android/lib/src, where libtool would take it for our own libandroid.
+ANDROID_SYSLIB = -landroid
 endif
 
 EXULTSOURCES =	\
@@ -52,6 +55,17 @@ EXULTSOURCES =	\
 	dir.h		\
 	drag.cc		\
 	drag.h		\
+	dualscreen.cc	\
+	dualscreen.h	\
+	dualscreen_kbd.cc	\
+	dualscreen_kbd.h	\
+	dualscreen_pad.cc	\
+	dualscreen_pad.h	\
+	dualscreen_panel.cc	\
+	dualscreen_panel.h	\
+	dualscreen_sdl.cc	\
+	dualscreen_sdl.h	\
+	dualscreen_display.h	\
 	effects.cc	\
 	effects.h	\
 	headers/exceptions.h	\
@@ -148,7 +162,7 @@ EXULTLIBS = \
 
 EXULTLIBADD = \
 	$(EXULTLIBS) $(PNG_LIBS) \
-	$(SDL_LIBS) $(SYSLIBS) $(x_libraries) $(ICON_FILE) \
+	$(SDL_LIBS) $(SYSLIBS) $(ANDROID_SYSLIB) $(x_libraries) $(ICON_FILE) \
 	$(ZLIB_LIBS) $(OGG_LIBS) $(MT32EMU_LIBS) $(FLUID_LIBS) $(ALSA_LIBS)
 
 EXULTDEPENDENCIES = $(ICON_FILE) $(EXULTLIBS)

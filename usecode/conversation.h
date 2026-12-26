@@ -58,6 +58,11 @@ public:
 		return num_faces;
 	}
 
+	// The Avatar's answers, if some can be chosen now.
+	const std::vector<std::string>* get_choices() const {
+		return choices_active ? &answers : nullptr;
+	}
+
 	void init_faces();
 	void show_face(int shape, int frame, int slot = -1);
 	void change_face_frame(int frame, int slot);
@@ -76,6 +81,9 @@ public:
 	}
 
 	void paint() override;    // Paint entire conversation.
+	// Repaint the conversation into the overlay layer, also after the size of
+	// the window changed.
+	void repaint_conversation();
 	void paint_faces(bool text = false);
 
 	void add_answer(Usecode_value& val);
@@ -105,8 +113,6 @@ private:
 	int get_conv_bg_layer();
 	// Place the layer over a fixed 320x200 rectangle centered in the game area.
 	void position_conv_layer(int layer);
-	// Repaint the conversation into the overlay layer.
-	void repaint_conversation();
 	// Rebuild the overlay layer from the current faces, text and choices.
 	void render_conv_layer();
 	// Draw the Avatar's face and answer choices into the current target.

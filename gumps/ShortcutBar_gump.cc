@@ -29,6 +29,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "Text_button.h"
 #include "actors.h"
 #include "cheat.h"
+#include "dualscreen.h"
 #include "exult.h"
 #include "exult_flx.h"
 #include "fnames.h"
@@ -357,6 +358,9 @@ void ShortcutBar_gump::paint() {
 int ShortcutBar_gump::handle_event(SDL_Event* event) {
 	Game_window* gwin          = Game_window::get_instance();
 	static bool  handle_events = true;
+	if (Dual_screen::get_connected() != nullptr) {    // It is hidden then.
+		return 0;
+	}
 	// When the Save/Load menu is open, or the notebook, don't handle events
 	if (gumpman->modal_gump_mode() || gwin->get_usecode()->in_usecode() || g_waiting_for_click || Notebook_gump::get_instance()) {
 		// do not register a mouse up event on notebook checkmark

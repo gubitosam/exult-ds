@@ -46,6 +46,7 @@
 #include "combat_opts.h"
 #include "crc.h"
 #include "drag.h"
+#include "dualscreen.h"
 #include "effects.h"
 #include "exult_bg_flx.h"
 #include "exult_flx.h"
@@ -118,7 +119,10 @@ using namespace Pentagram;
 #ifdef SDL_PLATFORM_IOS
 #	include "ios_utils.h"
 #elif defined(ANDROID)
+#	include "DualDisplay_Android.h"
 #	include "TouchUI_Android.h"
+#else
+#	include "dualscreen_sdl.h"
 #endif
 
 using std::atexit;
@@ -663,6 +667,8 @@ int exult_main(const char* runpath) {
 	touchui = new TouchUI_iOS();
 #elif defined(ANDROID)
 	touchui = new TouchUI_Android();
+#else
+	touchui = Dual_display_sdl::create_touchui();
 #endif
 	Init();    // Create main window.
 
@@ -874,6 +880,11 @@ static void Init() {
 	}
 
 	SDL_SetEventFilter(nullptr, nullptr);
+#ifdef ANDROID
+	Dual_screen::create(std::make_unique<Dual_display_Android>());
+#elif !defined(SDL_PLATFORM_IOS)
+	Dual_screen::create(Dual_display_sdl::create());
+#endif
 	// Show the banner
 	game = nullptr;
 
@@ -1164,6 +1175,7 @@ static int Play() {
 		}
 	} while (quitting_time == QUIT_TIME_RESTART);
 
+	Dual_screen::destroy();
 	delete gwin;
 
 	Audio::Destroy();    // Deinit the sound system.
@@ -1345,8 +1357,12 @@ static void Handle_events() {
 	// actor stopped (see the stop-skate handling below). Reset on each new
 	// step so it only ever fires once per stop.
 	bool lerp_stop_anchored = false;
+	if (Dual_screen* screen = Dual_screen::get()) {
+		screen->set_playing(true);
+	}
 	while (!quitting_time) {
 #ifdef USE_EXULTSTUDIO
+		Dual_screen_tick();
 		Server_delay();    // Handle requests.
 #else
 		Delay();    // Wait a fraction of a second.
@@ -1521,6 +1537,9 @@ static void Handle_events() {
 			Mouse::mouse_update) {    // If not, did mouse change?
 			Mouse::mouse()->blit_dirty();
 		}
+	}
+	if (Dual_screen* screen = Dual_screen::get()) {
+		screen->set_playing(false);
 	}
 }
 
@@ -3125,6 +3144,28 @@ static void apply_ui_layer_config() {
  *  before coming here. config->write_back() is done after (if needed).
  *  video_init does save before trying to open the Game_window just in case
  */
+/*
+ *  The main window got another size by itself. Keep all the settings, but use
+ *  all of it.
+ */
+void Resize_main_window(int width, int height) {
+	Image_window8* win        = gwin->get_win();
+	const bool     fullscreen = win->is_fullscreen();
+	bool           share_settings;
+	config->value("config/video/share_video_settings", share_settings, true);
+	const string vidStr((fullscreen || share_settings) ? "config/video" : "config/video/window");
+	int          gw;    // The size in the window may have been made to fit.
+	int          gh;
+	config->value(vidStr + "/game/width", gw, 320);
+	config->value(vidStr + "/game/height", gh, 200);
+	gwin->resized(
+			width, height, fullscreen, gw, gh, win->get_scale_factor(), win->get_scaler(), win->get_fill_mode(),
+			win->get_fill_scaler());
+	win->clear_clip();
+	apply_ui_layer_config();
+	gwin->get_effects()->remove_text_effects();    // It says what the size is.
+}
+
 void setup_video(
 		bool fullscreen, int setup_video_type, int resx, int resy, int gw, int gh, int scaleval, int scaler,
 		Image_window::FillMode fillmode, int fill_scaler) {

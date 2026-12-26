@@ -18,6 +18,7 @@
 
 #include "TouchUI_Android.h"
 
+#include "dualscreen.h"
 #include "ignore_unused_variable_warning.h"
 
 #include <Configuration.h>
@@ -144,6 +145,9 @@ TouchUI_Android::~TouchUI_Android() {
 }
 
 void TouchUI_Android::showGameControls() {
+	if (Dual_screen::get_connected() != nullptr) {
+		return;    // The panel has all that.
+	}
 	std::string dpadLocation;
 	config->value("config/touch/dpad_location", dpadLocation, "right");
 	auto* javaDpadLocation = m_jniEnv->NewStringUTF(dpadLocation.c_str());
@@ -155,6 +159,9 @@ void TouchUI_Android::hideGameControls() {
 }
 
 void TouchUI_Android::showButtonControls() {
+	if (Dual_screen::get_connected() != nullptr) {
+		return;    // The panel has all that.
+	}
 	std::string dpadLocation;
 	config->value("config/touch/dpad_location", dpadLocation, "right");
 	auto* javaDpadLocation = m_jniEnv->NewStringUTF(dpadLocation.c_str());

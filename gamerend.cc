@@ -31,6 +31,7 @@
 #include "cheat.h"
 #include "chunks.h"
 #include "drag.h"
+#include "dualscreen.h"
 #include "effects.h"
 #include "font.h"
 #include "gameclk.h"
@@ -625,6 +626,11 @@ void Game_window::paint_dirty() {
 	effects->update_dirty_text();
 
 	TileRect box = clip_to_win(dirty);
+	if (dirty.w > 0 && (box.w <= 0 || box.h <= 0) && Dual_screen::get_desk() != nullptr) {
+		// Something changed on the second screen only: the gumps there are
+		// redrawn along with any part of the view, so take the smallest.
+		box = TileRect(0, 0, 1, 1);
+	}
 	if (box.w > 0 && box.h > 0) {
 		paint(box);    // (Could create new dirty rects.)
 	}

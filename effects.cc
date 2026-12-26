@@ -34,6 +34,7 @@
 #include "chunks.h"
 #include "databuf.h"
 #include "dir.h"
+#include "dualscreen.h"
 #include "egg.h"
 #include "game.h"
 #include "gameclk.h"
@@ -1352,10 +1353,14 @@ void Text_effect::paint_to_layer() {
 	iwin->game_to_screen(pos.x + w / 2, pos.y + h / 2, false, csx, csy);
 	const float dw = static_cast<float>(w) * f;
 	const float dh = static_cast<float>(h) * f;
-	const int   dx = static_cast<int>(static_cast<float>(csx) - dw / 2.0f);
-	const int   dy = static_cast<int>(static_cast<float>(csy) - dh / 2.0f);
-	gwin->layer_set_dest(text_layer, dx, dy, static_cast<int>(dw), static_cast<int>(dh));
-	gwin->layer_set_visible(text_layer, true);
+	SDL_FRect   at = {static_cast<float>(csx) - dw / 2.0f, static_cast<float>(csy) - dh / 2.0f, dw, dh};
+	bool        on = true;
+	if (const Dual_screen* screen = Dual_screen::get_desk()) {
+		on = screen->fit_text(item.lock().get(), w, h, at);
+	}
+	gwin->layer_set_dest(
+			text_layer, static_cast<int>(at.x), static_cast<int>(at.y), static_cast<int>(at.w), static_cast<int>(at.h));
+	gwin->layer_set_visible(text_layer, on);
 }
 
 /**

@@ -283,6 +283,11 @@
 		E71BBD9E1A725E1E0003F662 /* dpadglass.png in Resources */ = {isa = PBXBuildFile; fileRef = E71BBD931A725E1E0003F662 /* dpadglass.png */; };
 		E738C8551A6FFF71003A950D /* libogg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E738C84E1A6FFF58003A950D /* libogg.a */; };
 		E738C8561A6FFF75003A950D /* libvorbis.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E738C8541A6FFF65003A950D /* libvorbis.a */; };
+		D99A07D315A9D7B9EBC8811A /* dualscreen.cc in Sources */ = {isa = PBXBuildFile; fileRef = 5CB1B663E5DC2D318BDEBFAF /* dualscreen.cc */; };
+		C5D47E8AEF1B88648A7735F0 /* dualscreen_kbd.cc in Sources */ = {isa = PBXBuildFile; fileRef = EC2B5AB81376F37E3AB4C656 /* dualscreen_kbd.cc */; };
+		46CC604B91FE17468D0E5A82 /* dualscreen_pad.cc in Sources */ = {isa = PBXBuildFile; fileRef = 245BBA7F525E922124CF96E7 /* dualscreen_pad.cc */; };
+		9219C0B3B4E3B2C06F688BC6 /* dualscreen_panel.cc in Sources */ = {isa = PBXBuildFile; fileRef = 3AB192A36BB61F8129173B43 /* dualscreen_panel.cc */; };
+		5E87D30C04936AC3BCD87709 /* dualscreen_sdl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A06A03BFF6464A62566FAF0 /* dualscreen_sdl.cc */; };
 		E738C8611A71DEA1003A950D /* touchui.cc in Sources */ = {isa = PBXBuildFile; fileRef = E738C85F1A71DEA1003A950D /* touchui.cc */; };
 		FDB8BFC60E5A0F6A00980157 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FDB8BFC50E5A0F6A00980157 /* CoreGraphics.framework */; };
 /* End PBXBuildFile section */
@@ -875,6 +880,17 @@
 		E71BBD931A725E1E0003F662 /* dpadglass.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = dpadglass.png; sourceTree = "<group>"; };
 		E738C8491A6FFF58003A950D /* libogg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = libogg.xcodeproj; sourceTree = "<group>"; };
 		E738C84F1A6FFF65003A950D /* libvorbis.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = libvorbis.xcodeproj; sourceTree = "<group>"; };
+		5CB1B663E5DC2D318BDEBFAF /* dualscreen.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dualscreen.cc; path = ../dualscreen.cc; sourceTree = "<group>"; };
+		EC2B5AB81376F37E3AB4C656 /* dualscreen_kbd.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dualscreen_kbd.cc; path = ../dualscreen_kbd.cc; sourceTree = "<group>"; };
+		245BBA7F525E922124CF96E7 /* dualscreen_pad.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dualscreen_pad.cc; path = ../dualscreen_pad.cc; sourceTree = "<group>"; };
+		3AB192A36BB61F8129173B43 /* dualscreen_panel.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dualscreen_panel.cc; path = ../dualscreen_panel.cc; sourceTree = "<group>"; };
+		9A06A03BFF6464A62566FAF0 /* dualscreen_sdl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dualscreen_sdl.cc; path = ../dualscreen_sdl.cc; sourceTree = "<group>"; };
+		5CAEC69164A9D66178126100 /* dualscreen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen.h; path = ../dualscreen.h; sourceTree = "<group>"; };
+		320992258E12AF55B27DBDA3 /* dualscreen_display.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen_display.h; path = ../dualscreen_display.h; sourceTree = "<group>"; };
+		58CBD617F6F20213781DC203 /* dualscreen_kbd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen_kbd.h; path = ../dualscreen_kbd.h; sourceTree = "<group>"; };
+		770B7D58931C7F5D7E33E26D /* dualscreen_pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen_pad.h; path = ../dualscreen_pad.h; sourceTree = "<group>"; };
+		C553F25CFAC9C23F8287C2CA /* dualscreen_panel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen_panel.h; path = ../dualscreen_panel.h; sourceTree = "<group>"; };
+		336271018861511A557DC01E /* dualscreen_sdl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dualscreen_sdl.h; path = ../dualscreen_sdl.h; sourceTree = "<group>"; };
 		E738C85F1A71DEA1003A950D /* touchui.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = touchui.cc; path = ../touchui.cc; sourceTree = "<group>"; };
 		E738C8601A71DEA1003A950D /* touchui.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = touchui.h; path = ../touchui.h; sourceTree = "<group>"; };
 		FD77A0840E26BDB800F39101 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
@@ -1199,6 +1215,17 @@
 				E700DC7E1A6E30A7006C8BE4 /* shapeid.h */,
 				E700DC7F1A6E30A7006C8BE4 /* singles.h */,
 				E700DC801A6E30A7006C8BE4 /* tiles.h */,
+				5CB1B663E5DC2D318BDEBFAF /* dualscreen.cc */,
+				EC2B5AB81376F37E3AB4C656 /* dualscreen_kbd.cc */,
+				245BBA7F525E922124CF96E7 /* dualscreen_pad.cc */,
+				3AB192A36BB61F8129173B43 /* dualscreen_panel.cc */,
+				9A06A03BFF6464A62566FAF0 /* dualscreen_sdl.cc */,
+				5CAEC69164A9D66178126100 /* dualscreen.h */,
+				320992258E12AF55B27DBDA3 /* dualscreen_display.h */,
+				58CBD617F6F20213781DC203 /* dualscreen_kbd.h */,
+				770B7D58931C7F5D7E33E26D /* dualscreen_pad.h */,
+				C553F25CFAC9C23F8287C2CA /* dualscreen_panel.h */,
+				336271018861511A557DC01E /* dualscreen_sdl.h */,
 				E738C85F1A71DEA1003A950D /* touchui.cc */,
 				E738C8601A71DEA1003A950D /* touchui.h */,
 				E700DC831A6E30A7006C8BE4 /* tqueue.cc */,
@@ -2142,6 +2169,11 @@
 				E700DCB01A6E30A7006C8BE4 /* tqueue.cc in Sources */,
 				E700DC921A6E30A7006C8BE4 /* cheat_screen.cc in Sources */,
 				E700DC8D1A6E30A7006C8BE4 /* actions.cc in Sources */,
+				D99A07D315A9D7B9EBC8811A /* dualscreen.cc in Sources */,
+				C5D47E8AEF1B88648A7735F0 /* dualscreen_kbd.cc in Sources */,
+				46CC604B91FE17468D0E5A82 /* dualscreen_pad.cc in Sources */,
+				9219C0B3B4E3B2C06F688BC6 /* dualscreen_panel.cc in Sources */,
+				5E87D30C04936AC3BCD87709 /* dualscreen_sdl.cc in Sources */,
 				E738C8611A71DEA1003A950D /* touchui.cc in Sources */,
 				E700DFB91A6E372A006C8BE4 /* path.cc in Sources */,
 				E700DD8D1A6E3161006C8BE4 /* Flex.cc in Sources */,

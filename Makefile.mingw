@@ -225,6 +225,7 @@ ifeq (n,$(findstring n,$(firstword -$(MAKEFLAGS))))
 		ANDROID_OBJS:=\
 			android/app/src/main/cpp/android_log_streambuf.o \
 			android/app/src/main/cpp/exult_android_main.o \
+			android/lib/src/DualDisplay_Android.o \
 			android/lib/src/TouchUI_Android.o
 	else
 		ANDROID_CFLAGS:=

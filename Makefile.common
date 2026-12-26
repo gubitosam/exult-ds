@@ -11,6 +11,11 @@ MAIN_OBJS:=actions.o \
 	combat.o \
 	dir.o \
 	drag.o \
+	dualscreen.o \
+	dualscreen_kbd.o \
+	dualscreen_pad.o \
+	dualscreen_panel.o \
+	dualscreen_sdl.o \
 	effects.o \
 	exult.o \
 	exultmenu.o \

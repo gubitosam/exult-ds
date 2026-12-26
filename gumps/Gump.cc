@@ -31,6 +31,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "U7obj.h"
 #include "cheat.h"
 #include "contain.h"
+#include "dualscreen.h"
 #include "game.h"
 #include "gamewin.h"
 #include "gumpinf.h"
@@ -162,6 +163,10 @@ void Gump::center_rect_on_screen(const TileRect& rect) {
 }
 
 void Gump::set_pos() {
+	Dual_screen* screen = Dual_screen::get_desk();
+	if (screen != nullptr && !screen->is_on_desk(this)) {
+		screen = nullptr;
+	}
 	// reset coords to 0 while getting rect
 	x         = 0;
 	y         = 0;
@@ -169,6 +174,9 @@ void Gump::set_pos() {
 	// mark old position dirty
 	gwin->add_dirty(rect);
 	center_rect_on_screen(rect);
+	if (screen != nullptr) {
+		screen->place_gump(this);    // Stay on the second screen.
+	}
 
 	// mark new position dirty
 	gwin->add_dirty(get_rect());
@@ -581,6 +589,9 @@ TileRect Gump::get_rect() const {
 }
 
 bool Gump::isOffscreen(bool partially) const {
+	if (const Dual_screen* screen = Dual_screen::get_desk(); screen != nullptr && screen->is_on_desk(this)) {
+		return false;
+	}
 	auto rect = get_rect();
 
 	auto iwin = gwin->get_win();

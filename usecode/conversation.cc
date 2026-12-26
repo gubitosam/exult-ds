@@ -27,6 +27,7 @@
 #include "ShortcutBar_gump.h"
 #include "actors.h"
 #include "data/exult_bg_flx.h"
+#include "dualscreen.h"
 #include "effects.h"
 #include "exult.h"
 #include "font_map.h"
@@ -705,6 +706,16 @@ void Conversation::clear_text_pending() {
  */
 
 void Conversation::show_avatar_choices(int num_choices, char** choices) {
+	if (Dual_screen::get_desk() != nullptr) {
+		// The answers are buttons on the second screen; leave this one to
+		// whoever is talking.
+		delete[] conv_choices;
+		conv_choices = new TileRect[1]{TileRect(0, 0, 0, 0)};
+		avatar_face  = TileRect(0, 0, 0, 0);
+		clear_text_pending();
+		gwin->set_painted();
+		return;
+	}
 	const bool  SI         = Game::get_game_type() == SERPENT_ISLE;
 	Main_actor* main_actor = gwin->get_main_actor();
 	// Everything is laid out in the overlay layer's own coordinate space.
