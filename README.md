@@ -8,6 +8,8 @@ Exult DS plays *Ultima VII: The Black Gate* and *Serpent Isle* on both screens o
 
 **[Download the APK](https://github.com/gubitosam/exult-ds/releases/latest)** · [Full guide](README-THOR.md) · [Building](docs/thor/BUILDING.md) · [Changes to Exult](docs/thor/CHANGES.md) · [What was tested](docs/thor/TESTING.md)
 
+<p><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22info.exult.ds%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fgubitosam%2Fexult-ds%22%2C%22author%22%3A%22gubitosam%22%2C%22name%22%3A%22Exult%20DS%22%2C%22additionalSettings%22%3A%22%7B%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5B0-9%5D%2B%28%5B.%5D%5B0-9%5D%2B%29%2B%5C%22%7D%22%7D"><img src="docs/thor/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a></p>
+
 ## What it does
 
 - **Touch panel:** portraits, statistics, bags, spells, map, notes, keys, food, combat and targets are one touch away. Bags and inventories open on the lower screen, where you can drag things between them.
@@ -24,6 +26,8 @@ Exult DS plays *Ultima VII: The Black Gate* and *Serpent Isle* on both screens o
 2. Start **Exult DS** on the upper screen.
 3. In the **Games** tab, install your game from its archive. You can install both games.
 4. Press **Launch Exult** in the first tab.
+
+To be told about new versions, use [Obtainium](https://github.com/ImranR98/Obtainium), a free app that installs and updates apps from their GitHub releases. With Obtainium on your Thor, press the button above there, and it adds Exult DS to its list. If you installed Exult DS by hand before, Obtainium offers the same version once more; your games and savegames stay.
 
 Exult DS is separate from the official Exult app, so you can have both. The [full guide](README-THOR.md) explains the panel, the gamepad buttons, the settings, and how to bring your savegames along.
 
