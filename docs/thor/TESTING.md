@@ -1,8 +1,8 @@
 # What was tested, and what wasn't
 
-As of 26 December 2026.
+As of 29 December 2026.
 
-**On a real AYN Thor**, the owner of one installed both apps that day. The display test app "seems to be working perfectly", and Exult DS "seems to be working great". The game was *The Black Gate*. Which windows and buttons were tried was not written down, so the list at the end is still open.
+**On a real AYN Thor**, the owner of one installed both apps, Exult DS in version 1.0, on 26 December. The display test app "seems to be working perfectly", and Exult DS "seems to be working great". The game was *The Black Gate*. Which windows and buttons were tried was not written down, so the list at the end is still open.
 
 Everything else below was tested without a Thor, and with Exult's free demo game, because the files of *The Black Gate* and *Serpent Isle* can't be included. The demo has the same windows and rules, but few items, plain pictures and little conversation.
 
@@ -10,6 +10,17 @@ Everything else below was tested without a Thor, and with Exult's free demo game
 
 - **PC**: Linux build with the panel in a second window of 1240 x 1080 and a simulated gamepad.
 - **Emulator**: Android 13 (x86_64), 1920 x 1080, with a simulated second display of 1240 x 1080. It has no graphics acceleration, so it says nothing about speed. Its picture of the second display is sometimes a few frames behind; Android's own records show that the game had drawn them.
+
+## Version 1.1
+
+Version 1.1 adds Exult's changes from 13 to 28 December 2026. Tested on 29 December, with the demo game; not yet on a real Thor.
+
+- PC: builds, and Exult's own tests pass. The panel, its menu and walking diagonally with the D-pad work.
+- PC: a savegame made with 1.0 can be loaded, saved over and loaded again.
+- Emulator: installs over 1.0 and leaves all of the app's files as they were. The launcher, the game, the panel, and swapping and swapping back with Select on a gamepad work.
+- Not tried: the changes themselves, such as dead companions in savegames, ships and carts, and the Portuguese texts.
+
+The table below is from version 1.0 and was not repeated in full.
 
 ## Results
 
@@ -54,7 +65,7 @@ The unmodified Exult also was built as an APK, to be sure that the build itself 
 
 - The app opens on the display on which you start it. Start it on the upper screen.
 - The game fills the screen, as in the original app, so its pixels aren't square.
-- On Android, the demo game needs `exult_si.flx`, which the launcher only installs with *Serpent Isle*. The unmodified app has the same limit.
+- On Android, the demo game needs a copy of `exult_si.flx` in the app's own `files/data` folder, and nothing puts it there: for the tests it was copied by hand. It has to come from the same version as the app, or Exult stops with "wrong checksum". *The Black Gate* and *Serpent Isle* use the copy inside the APK. The unmodified app has the same limit.
 - Upstream has no **Quit** button on Android. Swipe the app away to close it.
 
 ## Checks on a real Thor

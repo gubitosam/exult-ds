@@ -1,6 +1,6 @@
 # Changes to Exult
 
-Based on Exult commit `7b2f844bf` (1.13.1git, 12 December 2026). New code is in files of its own. Existing files only have short additions, so that new versions of Exult can be merged.
+Based on Exult commit `4533e1c4e` (1.13.1git, 28 December 2026). New code is in files of its own. Existing files only have short additions, so that new versions of Exult can be merged.
 
 ## New files
 
@@ -33,13 +33,18 @@ Based on Exult commit `7b2f844bf` (1.13.1git, 12 December 2026). New code is in 
 | `usecode/conversation.{h,cc}`, `ucmachine.h` | the panel can read and show the answers | no effect |
 | `effects.cc`, `drag.cc`, `gamerend.cc` | texts and dragged items on the panel | no effect |
 | `data/exultmsg.txt` | texts 0xB40 to 0xB53 | not used |
-| `android/app/build.gradle.in`, `strings.xml`, `shortcuts.xml` | id `info.exult.ds` and name Exult DS, to be installed next to the official app | the same |
+| `android/app/build.gradle.in`, `strings.xml`, `shortcuts.xml` | id `info.exult.ds`, name Exult DS and its own version number, to be installed next to the official app | the same |
 | `android/.../ExultActivity.java` | owns `SecondScreen` and passes the activity's start and stop on | no effect |
 | `android/lib/src/TouchUI_Android.cc` | no buttons on top of the game while there is a panel | no effect |
 | `Makefile.am`, `Makefile.common`, `Makefile.mingw`, Visual Studio and Xcode projects | the new files | - |
+
+## Versions
+
+- **1.1**: Exult's changes from 13 to 28 December 2026. Dead companions stay in savegames, so that they can be resurrected; very high statistics no longer damage a savegame; ships and carts no longer jump when they turn or drift when steered with keys; Exult's own texts in Brazilian Portuguese.
+- **1.0**: the first release, based on Exult commit `7b2f844bf`.
 
 ## What is different from the 3DS version
 
 - Both screens can be touched, also when they are swapped.
 - The panel is 310 x 270 pixels, 4 times enlarged, instead of 320 x 240.
-- The Portuguese translation, the fonts for it and everything that is only needed on a 3DS (graphics, memory, files, sound) were left out.
+- Its Portuguese translation (Exult has one of its own since Exult DS 1.1; the panel's texts are in English) and everything that is only needed on a 3DS (graphics, memory, files, sound) were left out.
