@@ -6,7 +6,7 @@ Exult DS is built on current upstream Exult, with the Exult-3DS touch panel port
 
 ## Recommended base
 
-The base is [upstream Exult](https://github.com/exult/exult) at commit `7b2f844bf` (1.13.1git, 12 December 2026), not the Exult-3DS tree.
+The base is [upstream Exult](https://github.com/exult/exult) at commit `7b2f844bf` (1.13.1git, 12 December 2026), not the Exult-3DS tree. Later upstream versions are merged in; [CHANGES.md](CHANGES.md) names the current one.
 
 - **Upstream already has a working Android port.** It includes the launcher, game and mod installers, savegame export and signing.
 - **Exult-3DS is a small change on top of upstream.** [The repository](https://github.com/Rrhapsod/Exult-3DS) is one commit. Compared with the closest upstream commit, 76 code files differ (about 5,000 lines added, 80 removed). The other changes are a Portuguese translation, fonts and 3DS packaging.
